@@ -7,6 +7,7 @@
 - `row4_landcover/` – `test_summary.json` (agreement, per-class recall and precision, confusion table), `test_sampled.csv` (one row per sampled plot: id, lon, lat, field class letter `lc`, country, plot area, map values `wc` and `io` at the pixel, `wc_mode` and `io_mode` over 3x3 pixels).
 - `row5_height/` – `test_summary.json`, `test_sampled.csv` (one row per plot: sheet, lidar year, leaf state, point density, lon, lat, lidar 95th percentile / mean / valid share, Meta tile, Meta 95th percentile / mean / valid share / image date, GLAD class value `glclu` and its height `glclu_m`, year of the sheet file).
 - `row6_partialcut/` – `test_summary.json`, `test_scored.csv` (one row per sector: id, management unit, treatment code, family, area, start and end year, file, cells, share of cells with loss in the event window / the window before / earlier / later).
+- `row7_forest2020/` – `test_summary.json`, `test_sampled.csv` (one row per survey polygon: id, area, point attributes where the survey file has them, polygon class `cprn`, country, number of map cells inside, share of them the map calls forest, lon, lat).
 
 Column notes
 

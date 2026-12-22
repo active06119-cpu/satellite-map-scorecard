@@ -1,7 +1,7 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Six rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row.
+Seven rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in four regions only.
@@ -38,6 +38,35 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 7: the 2020 forest baseline map
+
+The EU Deforestation Regulation asks whether land was forest at the end of 2020. The JRC Global Forest Cover 2020 map (V4, 10 m) is a public map of that date.
+The record is the LUCAS field survey (Copernicus module): polygons of homogeneous land cover measured by surveyors on the ground. Only polygons of 2,500 m² or more are used.
+Field forest is LUCAS class C (woodland). The map calls a plot forest when at least half of its cells are forest. The 2018 survey was used for development, the 2022 survey for the test (8,000 random plots, 27 countries).
+This row has two numbers, so it is not in the table above.
+
+| | Plots | Map says forest | 95% interval |
+|---|---|---|---|
+| Forest found (field: forest) | 3,157 | 2,977 (94.3%) | 89.0–97.6% |
+| False forest (field: not forest) | 4,843 | 109 (2.3%) | 1.5–3.5% |
+
+| Field forest | Plots | Map says forest | | Field non-forest | Plots | Map says forest |
+|---|---|---|---|---|---|---|
+| Broadleaved | 1,364 | 91.0% | | Shrubland | 315 | 67 (21%) |
+| Coniferous | 974 | 95.7% | | Grassland | 1,458 | 32 (2.2%) |
+| Mixed | 819 | 98.2% | | Orchards, olive groves, vineyards | 204 | 5 (2.5%) |
+| Trees under 5 m | 107 | 61.7% | | Cropland | 2,585 | 1 |
+| Not used for forestry | 278 | 71.2% | | Bare land | 244 | 3 |
+
+- Development (2018 survey): 92.5% and 1.9%.
+- Seven Mediterranean countries together: 480/598 (80%) of forest plots found; the other countries 2,497/2,559 (98%). Computed after scoring.
+- Of the 180 missed forest plots, 100 have no forest cell at all in the map.
+- The map separates forest from cropland well. Its errors sit between forest and shrubland: low or non-forestry woodland is often left out, and a fifth of shrubland plots are called forest.
+- The definitions differ. LUCAS class C is tree cover. The regulation's forest needs 0.5 ha, 5 m height, 10% canopy and excludes agricultural use. Some "trees under 5 m" and "not used for forestry" plots that the map leaves out may be right under the regulation's definition.
+- The height and land-use breakdowns use the 16 countries for which the 2022 attribute file has point attributes (5,298 of the 8,000 plots).
+- Independence of the record: the two documents describing the map (Bourgoin et al. 2026, ESSD 18:1331, for version 2; JRC report JRC146622 for version 3) do not mention LUCAS, either as an input or in the accuracy assessment, which used photo-interpretation of a different sample. The version 4 report was not available when we checked, and we did not check whether ESA WorldCover, one of the map's inputs, used LUCAS.
+- This is the EU, on homogeneous plots. It says nothing about tropical commodity regions, forest edges or small woods.
 
 ## Row 6: does the forest loss map see partial cuts?
 
@@ -144,6 +173,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 8. Our own procedure had two gaps of the same kind: a distribution copy with missing months (row 1) and a survey file whose make-up changed between years (row 4). Both could have been seen before freezing.
 9. Both public tree height maps read about 5 m low in Quebec forests. Anything computed from height inherits that. We did not measure carbon.
 10. The forest loss map sees clearcuts (97%) far better than partial cuts (70%) and thinning (50%).
+11. The forest map separates forest from cropland and goes wrong between forest and shrubland (row 7). Grassland and shrubland were also the weak classes in row 4.
 
 ## Limits
 
@@ -154,6 +184,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 7: EU only, homogeneous plots of 2,500 m² or more, so the numbers are higher than for the map as a whole; survey two years after the map date, so real clearing is mixed into the misses; class C is not the regulation's forest definition; the 2022 attribute file lacks 11 countries, found before freezing (the row 4 sample has the same gap; its scoring used the polygon class, so its numbers are unaffected).
 - Row 6: mechanised partial cuts on Quebec public forest, not tropical selective logging; development and test share the same management units (the split is by year); a quarter of the partial cuts are in one management unit, hence the wide interval; treatment types were grouped by code prefix and not checked against the provincial manual; loss outside the records was not measured.
 - Row 5: boreal and mixed forest with a median height of 12 m; lidar has its own error; logging, fire and growth within the 2-year window are mixed into the error; the class-to-height table for the GLAD map was read from its legend file; we did not check whether the Meta model used Quebec lidar in training. In row 3 the summary code was corrected after the development run (three changes, listed in `results/row3_flood/NOTES.md`); the capture rule was not changed.
 - Scoring reads the map at the centre of 100 m grid cells.
@@ -163,6 +194,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/forest2020/` – `prep_plots.py` (fixed random sample of survey polygons), `sample_gfc.py` (reads the map inside each polygon), `summarise_gfc.py`, settings.
 - `code/loss/` – `frame.py` (harvest units from the yearly files), `score_loss.py`, `summarise_loss.py`, settings.
 - `code/height/` – `prep_plots.py` (sheets and plots), `sample_height.py` (reads lidar and both maps), `file_years.py`, `summarise_height.py`, settings.
 - `code/landcover/` – `prep_points.py` (fixed random sample), `sample_lc.py` (reads both maps), `summarise_lc.py`, settings with the legend mapping.
@@ -186,6 +218,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Meta / WRI global canopy height maps (Tolan et al. 2024), read from the Data for Good bucket on AWS.
 - GLAD global land cover and land use 2020 v2 (Potapov et al. 2022), University of Maryland.
 - Hansen Global Forest Change v1.12 (Hansen et al. 2013), University of Maryland.
+- JRC Global Forest Cover 2020 V4: European Commission, Joint Research Centre (CC BY 4.0). Bourgoin et al. 2026, Earth System Science Data 18:1331–1365.
 - RATF (Rapport d'activité technique et financier) 2019-20, 2021-22, 2022-23: Ministère des Ressources naturelles et des Forêts du Québec (CC BY 4.0).
 - Lidar-derived canopy height model (MHC) and acquisition index: Government of Quebec, forest open data.
 - LUCAS Copernicus 2018 and 2022: European Commission, Joint Research Centre (CC BY 4.0). d'Andrimont et al., Earth System Science Data.
@@ -204,6 +237,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 4 | `4359dc6`, 2026-12-22 00:49 | `409c647`, 2026-12-22 00:54 |
 | 5 | `eeec9a9`, 2026-12-22 01:31 | `cc31b03`, 2026-12-22 01:37 |
 | 6 | `78282a3`, 2026-12-22 02:48 | `ffa671d`, 2026-12-22 02:49 |
+| 7 | `19ac88f`, 2026-12-22 11:31 | `50a3765`, 2026-12-22 11:37 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 

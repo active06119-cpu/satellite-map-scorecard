@@ -1,0 +1,3 @@
+{"min_area_m2": 2500, "sample_n": 8000, "sample_seed": 20261228, "map_forest_share": 0.5,
+ "forest_letter": "C", "groups": {"A": "artificial", "B7": "permanent crops (fruit, olive, vineyard)", "B8": "permanent crops (fruit, olive, vineyard)", "B": "cropland", "D": "shrubland", "E": "grassland", "F": "bare", "G": "water", "H": "wetland"},
+ "resamples": 2000, "seed": 20261229}

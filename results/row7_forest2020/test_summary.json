@@ -1,0 +1,260 @@
+{
+ "params": {
+  "min_area_m2": 2500,
+  "sample_n": 8000,
+  "sample_seed": 20261228,
+  "map_forest_share": 0.5,
+  "forest_letter": "C",
+  "groups": {
+   "A": "artificial",
+   "B7": "permanent crops (fruit, olive, vineyard)",
+   "B8": "permanent crops (fruit, olive, vineyard)",
+   "B": "cropland",
+   "D": "shrubland",
+   "E": "grassland",
+   "F": "bare",
+   "G": "water",
+   "H": "wetland"
+  },
+  "resamples": 2000,
+  "seed": 20261229
+ },
+ "plots": 8000,
+ "not_read": 0,
+ "forest_found": {
+  "n": 3157,
+  "map_forest": 2977,
+  "share": 0.943,
+  "ci": [
+   0.8899,
+   0.9758
+  ]
+ },
+ "false_forest": {
+  "n": 4843,
+  "map_forest": 109,
+  "share": 0.0225,
+  "ci": [
+   0.0146,
+   0.0345
+  ]
+ },
+ "agreement": 0.9639,
+ "forest_by_type": {
+  "C1": {
+   "n": 1364,
+   "map_forest": 1241,
+   "share": 0.9098
+  },
+  "C2": {
+   "n": 974,
+   "map_forest": 932,
+   "share": 0.9569
+  },
+  "C3": {
+   "n": 819,
+   "map_forest": 804,
+   "share": 0.9817
+  }
+ },
+ "forest_with_point_attributes": 1802,
+ "forest_by_use": {
+  "U120": {
+   "n": 1524,
+   "map_forest": 1465,
+   "share": 0.9613
+  },
+  "other use": {
+   "n": 278,
+   "map_forest": 198,
+   "share": 0.7122
+  }
+ },
+ "forest_by_tree_height": {
+  "-1.0": {
+   "n": 6,
+   "map_forest": 5,
+   "share": 0.8333
+  },
+  "1.0": {
+   "n": 107,
+   "map_forest": 66,
+   "share": 0.6168
+  },
+  "2.0": {
+   "n": 1689,
+   "map_forest": 1592,
+   "share": 0.9426
+  }
+ },
+ "nonforest_by_group": {
+  "artificial": {
+   "n": 5,
+   "map_forest": 1,
+   "share": 0.2
+  },
+  "bare": {
+   "n": 244,
+   "map_forest": 3,
+   "share": 0.0123
+  },
+  "cropland": {
+   "n": 2585,
+   "map_forest": 1,
+   "share": 0.0004
+  },
+  "grassland": {
+   "n": 1458,
+   "map_forest": 32,
+   "share": 0.0219
+  },
+  "permanent crops (fruit, olive, vineyard)": {
+   "n": 204,
+   "map_forest": 5,
+   "share": 0.0245
+  },
+  "shrubland": {
+   "n": 315,
+   "map_forest": 67,
+   "share": 0.2127
+  },
+  "water": {
+   "n": 5,
+   "map_forest": 0,
+   "share": 0.0
+  },
+  "wetland": {
+   "n": 27,
+   "map_forest": 0,
+   "share": 0.0
+  }
+ },
+ "nonforest_codes_most_called_forest": {
+  "D10": {
+   "n": 123,
+   "map_forest": 39,
+   "share": 0.3171
+  },
+  "D20": {
+   "n": 191,
+   "map_forest": 28,
+   "share": 0.1466
+  },
+  "E10": {
+   "n": 96,
+   "map_forest": 11,
+   "share": 0.1146
+  }
+ },
+ "countries": 27,
+ "by_country_forest_found": {
+  "AT": {
+   "n": 61,
+   "map_forest": 61,
+   "share": 1.0
+  },
+  "BE": {
+   "n": 57,
+   "map_forest": 54,
+   "share": 0.9474
+  },
+  "BG": {
+   "n": 58,
+   "map_forest": 48,
+   "share": 0.8276
+  },
+  "CZ": {
+   "n": 34,
+   "map_forest": 34,
+   "share": 1.0
+  },
+  "DE": {
+   "n": 406,
+   "map_forest": 402,
+   "share": 0.9901
+  },
+  "EL": {
+   "n": 110,
+   "map_forest": 81,
+   "share": 0.7364
+  },
+  "ES": {
+   "n": 222,
+   "map_forest": 156,
+   "share": 0.7027
+  },
+  "FI": {
+   "n": 215,
+   "map_forest": 210,
+   "share": 0.9767
+  },
+  "FR": {
+   "n": 344,
+   "map_forest": 336,
+   "share": 0.9767
+  },
+  "HR": {
+   "n": 43,
+   "map_forest": 40,
+   "share": 0.9302
+  },
+  "HU": {
+   "n": 88,
+   "map_forest": 84,
+   "share": 0.9545
+  },
+  "IT": {
+   "n": 171,
+   "map_forest": 165,
+   "share": 0.9649
+  },
+  "LT": {
+   "n": 47,
+   "map_forest": 46,
+   "share": 0.9787
+  },
+  "LV": {
+   "n": 222,
+   "map_forest": 221,
+   "share": 0.9955
+  },
+  "NL": {
+   "n": 34,
+   "map_forest": 34,
+   "share": 1.0
+  },
+  "PL": {
+   "n": 107,
+   "map_forest": 104,
+   "share": 0.972
+  },
+  "PT": {
+   "n": 42,
+   "map_forest": 29,
+   "share": 0.6905
+  },
+  "SE": {
+   "n": 562,
+   "map_forest": 546,
+   "share": 0.9715
+  },
+  "SI": {
+   "n": 175,
+   "map_forest": 175,
+   "share": 1.0
+  },
+  "SK": {
+   "n": 49,
+   "map_forest": 49,
+   "share": 1.0
+  }
+ },
+ "map_share_split": {
+  "forest_plots_share_quartiles": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "mixed_plots_10_to_90pct": 314
+ }
+}

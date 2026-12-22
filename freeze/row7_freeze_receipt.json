@@ -1,0 +1,5 @@
+{"frozen": "2026-12-22", "row": "JRC Global Forest Cover 2020 V4 vs LUCAS Copernicus field survey (dev 2018, test 2022)",
+ "sha256": {"src/prep_plots.py": "b85c7fcc689952b6b0118ec8e9d346469cc8b884e16abb18cf7d8f93a8cba8b1", "src/sample_gfc.py": "d97e48740dca9a52393c11f580b8f297311a0d26eeffa56c64832b2dc21886b9", "src/summarise_gfc.py": "281addf2cb155401bf8f09cbf6ef14e1463ed99bb9189375aa88f3ccb81dac6d", "config/params.json": "a2821ea75c3e1059c68dbffaa9150602143a35b83a1a8bc56acdbf5cf8907844",
+  "l2022_survey_cop.csv": "c96ca53426127724bb43cbff27f6f268800b7cbb72586e242fe7bbe6d2d4f208", "l2022_survey_cop_poly.gpkg": "bf5ee0e75994e845c92b36c52470d40658559b100fe5c24e2114dbcbd1133ac7", "test_plots.gpkg": "b72055ca49309a4226dba5885faa834bd0688e0e70ff17a051e8111cb9bd7e1e"},
+ "state_at_freeze": "test plots drawn and counted from the survey; the forest map has not been read at any 2022 plot",
+ "rules_set": "before the map was read at any test plot"}
