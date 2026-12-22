@@ -1,0 +1,38 @@
+{
+ "2021": {
+  "map_burned_ha": 736169,
+  "recorded_ha_all_methods": 863744,
+  "map_burned_inside_records_ha": 671781,
+  "map_burned_outside_records_ha": 34231,
+  "outside_share_of_map_burned": 0.0465,
+  "province_unmapped_share": 0.1156,
+  "perimeters": 446
+ },
+ "2022": {
+  "map_burned_ha": 117169,
+  "recorded_ha_all_methods": 124262,
+  "map_burned_inside_records_ha": 79912,
+  "map_burned_outside_records_ha": 28481,
+  "outside_share_of_map_burned": 0.2431,
+  "province_unmapped_share": 0.1113,
+  "perimeters": 391
+ },
+ "2023": {
+  "map_burned_ha": 1523962,
+  "recorded_ha_all_methods": 3020738,
+  "map_burned_inside_records_ha": 1440444,
+  "map_burned_outside_records_ha": 40931,
+  "outside_share_of_map_burned": 0.0269,
+  "province_unmapped_share": 0.1095,
+  "perimeters": 676
+ },
+ "2024": {
+  "map_burned_ha": 478162,
+  "recorded_ha_all_methods": 908862,
+  "map_burned_inside_records_ha": 281262,
+  "map_burned_outside_records_ha": 183225,
+  "outside_share_of_map_burned": 0.3832,
+  "province_unmapped_share": 0.1097,
+  "perimeters": 438
+ }
+}

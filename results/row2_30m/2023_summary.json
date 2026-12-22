@@ -1,0 +1,146 @@
+{
+ "params": {
+  "min_share": 0.1,
+  "headline_min_ha": 100,
+  "size_edges_ha": [
+   10,
+   100,
+   1000,
+   1000000000.0
+  ],
+  "hansen_last_year": 2024,
+  "resamples": 2000,
+  "seed": 20261221
+ },
+ "fires": 268,
+ "arms": {
+  "mcd": {
+   "headline": {
+    "n": 145,
+    "captured": 98,
+    "share": 0.6759,
+    "ci": [
+     0.6069,
+     0.7448
+    ]
+   },
+   "by_size": {
+    "10-100": {
+     "n": 123,
+     "captured": 6,
+     "share": 0.0488,
+     "ci": [
+      0.0163,
+      0.0894
+     ]
+    },
+    "100-1000": {
+     "n": 79,
+     "captured": 36,
+     "share": 0.4557,
+     "ci": [
+      0.3418,
+      0.5696
+     ]
+    },
+    "1000+": {
+     "n": 66,
+     "captured": 62,
+     "share": 0.9394,
+     "ci": [
+      0.8788,
+      0.9848
+     ]
+    }
+   },
+   "by_year": {
+    "2023": {
+     "n": 145,
+     "captured": 98,
+     "share": 0.6759,
+     "ci": [
+      0.6069,
+      0.7448
+     ]
+    }
+   }
+  },
+  "hansen": {
+   "headline": {
+    "n": 145,
+    "captured": 139,
+    "share": 0.9586,
+    "ci": [
+     0.9241,
+     0.9862
+    ]
+   },
+   "by_size": {
+    "10-100": {
+     "n": 123,
+     "captured": 82,
+     "share": 0.6667,
+     "ci": [
+      0.5772,
+      0.748
+     ]
+    },
+    "100-1000": {
+     "n": 79,
+     "captured": 73,
+     "share": 0.9241,
+     "ci": [
+      0.8608,
+      0.9747
+     ]
+    },
+    "1000+": {
+     "n": 66,
+     "captured": 66,
+     "share": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "by_year": {
+    "2023": {
+     "n": 145,
+     "captured": 139,
+     "share": 0.9586,
+     "ci": [
+      0.9241,
+      0.9862
+     ]
+    }
+   }
+  }
+ },
+ "diff_mcd_minus_hansen_headline": {
+  "point": -0.2828,
+  "ci": [
+   -0.3517,
+   -0.2138
+  ]
+ },
+ "area_share_quartiles_headline": {
+  "mcd": [
+   0.0,
+   0.277,
+   0.441
+  ]
+ },
+ "outside": {
+  "2023": {
+   "map_burned_ha": 1391044,
+   "recorded_ha_all_methods": 3020738,
+   "map_burned_inside_records_ha": 1353175,
+   "map_burned_outside_records_ha": 20119,
+   "outside_share_of_map_burned": 0.0145,
+   "province_unmapped_share": 0.0001,
+   "perimeters": 676
+  }
+ },
+ "outside_share_all_years": 0.0145
+}

@@ -1,0 +1,4 @@
+{"file": "bc_fires_2021_2024.json", "source": "openmaps.gov.bc.ca WFS, WHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_FIRE_POLYS_SP, EPSG:3005, all methods, FIRE_YEAR 2021-2024", "downloaded": "2026-12-21", "bytes": 22815505, "sha256": "2ed1c9b55f01ad8b66376d2b0f027c57633e73944fb2ded2f11a94afce5f811f", "features": 1951, "licence": "Open Government Licence - British Columbia", "kept_in_git": false,
+ "mcd64_items_per_year": {"2021": 132, "2022": 132, "2023": 121, "2024": 110},
+ "mcd64_months_missing_in_catalogue": {"2023": ["09"], "2024": ["07", "11"]},
+ "runs": {"mcd64.py": 1, "score_fire.py": 1, "summarise.py": 1, "reruns": 0}}

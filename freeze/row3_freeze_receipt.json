@@ -1,0 +1,3 @@
+{"frozen": "2026-12-22", "row": "NOAA VIIRS 5-day flood composite vs England Recorded Flood Outlines", "dev_years": [2012, 2013, 2014, 2015], "test_years": [2019, 2020, 2023, 2024],
+ "sha256": {"src/score_flood.py": "2ed88e92b9512573fae1bd052c4eab47862a6c7dead917aadb79fe9e5dd09bfd", "src/summarise_flood.py": "259e0414a401e0f57e35085fc161db94094843d5fe0126922f8ef07b5473eefc", "config/params.json": "109b45c216f27fab6ed1b13290202f7d0e809261d4eeeec42c2ec3fb8f1acbc0", "rfo_2012plus.json": "c68776ae2fac31f6ac215abd736f0bd2f6fa69bb5586fb16b7c090cb6637bbec"},
+ "truth_file": "Environment Agency Recorded Flood Outlines, WFS, start_date >= 2012-01-01, EPSG:27700, downloaded 2026-12-21, 5376 features, Open Government Licence"}

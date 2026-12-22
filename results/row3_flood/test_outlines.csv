@@ -1,0 +1,60 @@
+id,group,name,year,start,end,days_read,src,flood_src,ha,cells,ev_composites,ev_flood_share,ev_clear_share,ev_never_seen_share,ctl_composites,ctl_flood_share,ctl_clear_share,ctl_never_seen_share
+4085950,4291.0,2019 March Flooding Yorkshire,2019,2019-03-14,2019-03-17,8,Survey,main river,116.5,116,8,0.7069,1.0,0.0,8,0.0,1.0,0.0
+4086897,4430.0,LNA_2019_06_Steeping River,2019,2019-06-11,2019-06-19,13,Aerial Photography,main river,263.8,265,13,0.6302,1.0,0.0,13,0.0,1.0,0.0
+4093627,4382.0,2020 February Flood Incident - Storm Dennis,2020,2020-02-15,2020-03-19,38,Visual,main river,127.8,125,38,0.216,1.0,0.0,38,0.096,1.0,0.0
+4087165,4432.0,LNA_2019_11_Barlings Eau,2019,2019-11-09,2019-11-30,26,Visual,main river,132.2,129,26,0.7364,1.0,0.0,26,0.5116,1.0,0.0
+4087168,4432.0,LNA_2019_11_Barlings Eau,2019,2019-11-10,2019-11-18,13,Visual,main river,159.6,161,13,0.9689,1.0,0.0,13,0.4658,1.0,0.0
+4087189,4432.0,LNA_2019_11_River Ancholme,2019,2019-11-10,2019-11-30,25,Aerial Photography,main river,520.1,509,25,0.6798,1.0,0.0,25,0.1709,1.0,0.0
+4091501,4337.0,2019 November Flood Incident,2019,2019-11-07,2019-11-08,6,Aerial Photography,main river,1072.8,1093,6,0.8317,1.0,0.0,6,0.0055,1.0,0.0
+4091502,4337.0,2019 November Flood Incident,2019,2019-11-07,2019-11-08,6,Aerial Photography,main river,1503.8,1498,6,0.5147,0.9953,0.0,6,0.024,0.9953,0.0
+4091503,4337.0,2019 November Flood Incident,2019,2019-11-07,2019-11-08,6,Aerial Photography,drainage,195.6,192,6,0.2448,1.0,0.0,6,0.0573,0.974,0.0
+4091497,4337.0,2019 November Flood Incident,2019,2019-11-07,2019-11-08,6,Aerial Photography,main river,175.9,170,6,0.0059,0.9647,0.0,6,0.0294,1.0,0.0
+4090992,4337.0,2019 November Flood Incident,2019,2019-11-07,2019-11-08,6,Aerial Photography,main river,503.8,506,6,0.6937,1.0,0.0,6,0.0,0.9684,0.0
+4093435,4378.0,2020 February Flood Incident - Storm Ciara/Dennis,2020,2020-02-08,2020-03-19,45,Survey,main river,344.9,357,45,0.1625,1.0,0.0,45,0.1681,1.0,0.0
+4093558,4382.0,2020 February Flood Incident - Storm Dennis,2020,2020-02-15,2020-03-19,38,Aerial Photography,main river,709.9,728,38,0.6264,1.0,0.0,38,0.5027,1.0,0.0
+4093559,4382.0,2020 February Flood Incident - Storm Dennis,2020,2020-02-15,2020-03-19,38,Aerial Photography,drainage,148.7,146,38,0.5137,1.0,0.0,38,0.3288,1.0,0.0
+4093561,4382.0,2020 February Flood Incident - Storm Dennis,2020,2020-02-15,2020-03-19,38,Aerial Photography,main river,5236.4,5223,38,0.9119,1.0,0.0,38,0.3303,1.0,0.0
+4093560,4382.0,2020 February Flood Incident - Storm Dennis,2020,2020-02-15,2020-03-19,38,Aerial Photography,ordinary watercourse,256.1,261,38,0.7165,1.0,0.0,38,0.0345,1.0,0.0
+4093562,4382.0,2020 February Flood Incident - Storm Dennis,2020,2020-02-15,2020-03-19,38,Survey,main river,307.6,314,38,0.9841,1.0,0.0,38,0.1083,1.0,0.0
+4093594,4382.0,2020 February Flood Incident - Storm Dennis,2020,2020-02-15,2020-03-19,38,Aerial Photography,main river,563.3,560,38,0.9964,1.0,0.0,38,0.2446,1.0,0.0
+4093595,4382.0,2020 February Flood Incident - Storm Dennis,2020,2020-02-15,2020-03-19,38,Aerial Photography,main river,104.6,99,38,0.7071,1.0,0.0,38,0.0101,1.0,0.0
+4094792,4411.0,Storm Ciara 2020 completed by JBA consulting in April 2021,2020,2020-02-08,2020-02-14,11,Aerial Photography,sea,127.2,129,11,0.5581,1.0,0.0,11,0.0,1.0,0.0
+4097418,4511.0,Storm Ciara Great Salkeld 09-02-2020,2020,2020-02-09,2020-02-10,6,Aerial Photography,main river,107.4,105,6,0.0,1.0,0.0,6,0.0,1.0,0.0
+4097718,4610.0,LNA_2024_01_Fluvial_Upper River Witham,2024,2024-01-02,2024-01-09,12,Aerial Photography,main river,109.4,109,12,0.0,1.0,0.0,0,0.0,0.0,1.0
+4097665,4610.0,LNA_2024_01_Fluvial_Barlings Eau,2024,2024-01-02,2024-01-09,12,Aerial Photography,main river,312.1,307,12,0.9935,1.0,0.0,0,0.0,0.0,1.0
+4097689,4610.0,LNA_2024_01_Fluvial_Barlings Eau,2024,2024-01-02,2024-01-09,12,Aerial Photography,main river,172.2,169,12,1.0,1.0,0.0,0,0.0,0.0,1.0
+4097696,4610.0,LNA_2024_01_Fluvial_Till Washlands,2024,2024-01-02,2024-01-09,12,Other,main river,196.8,196,12,0.5051,1.0,0.0,0,0.0,0.0,1.0
+4097912,4609.0,LNA_2023_10_Fluvial_Upper River Witham,2023,2023-10-20,2023-10-23,8,Other,main river,126.4,127,8,0.0,1.0,0.0,0,0.0,0.0,1.0
+4098004,4609.0,LNA_2023_10_Fluvial_Lower River Witham,2023,2023-10-20,2023-10-23,8,Other,ordinary watercourse,159.2,158,8,0.6139,1.0,0.0,0,0.0,0.0,1.0
+4097967,4609.0,LNA_2023_10_Fluvial_Barlings Eau,2023,2023-10-20,2023-10-23,8,Aerial Photography,main river,119.2,121,8,1.0,1.0,0.0,0,0.0,0.0,1.0
+4097928,4609.0,LNA_2023_10_Fluvial_Witham Washlands,2023,2023-10-20,2023-10-23,8,Other,main river,811.4,819,8,0.8376,1.0,0.0,0,0.0,0.0,1.0
+4097942,4609.0,LNA_2023_10_Fluvial_Helpringham Eau,2023,2023-10-20,2023-10-23,8,Aerial Photography,main river,216.7,215,8,0.1721,1.0,0.0,0,0.0,0.0,1.0
+4098251,4619.0,January 2024 - Storm Henk - Recorded Flood Outline,2024,2024-01-03,2024-01-04,6,Aerial Photography,main river,113.8,115,6,0.0,1.0,0.0,0,0.0,0.0,1.0
+4098255,4619.0,January 2024 - Storm Henk - Recorded Flood Outline,2024,2024-01-03,2024-01-04,6,Aerial Photography,main river,556.2,551,6,0.2178,1.0,0.0,0,0.0,0.0,1.0
+4098250,4619.0,January 2024 - Storm Henk - Recorded Flood Outline,2024,2024-01-03,2024-01-04,6,Aerial Photography,main river,316.5,315,6,0.2698,1.0,0.0,0,0.0,0.0,1.0
+4098260,4619.0,January 2024 - Storm Henk - Recorded Flood Outline,2024,2024-01-03,2024-01-04,6,Aerial Photography,main river,107.1,104,6,0.1635,1.0,0.0,0,0.0,0.0,1.0
+4098267,4619.0,January 2024 - Storm Henk - Recorded Flood Outline,2024,2024-01-03,2024-01-04,6,Aerial Photography,main river,329.7,328,6,0.6585,1.0,0.0,0,0.0,0.0,1.0
+4097976,4609.0,LNA_2023_10_Fluvial_Barlings Eau,2023,2023-10-20,2023-10-23,8,Aerial Photography,main river,368.0,363,8,0.8815,1.0,0.0,0,0.0,0.0,1.0
+4098000,4609.0,LNA_2023_10_Fluvial_Lower River Witham,2023,2023-10-20,2023-10-23,8,Aerial Photography,main river,164.3,160,8,0.1688,1.0,0.0,0,0.0,0.0,1.0
+4100840,4689.0,Fiskerton January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,272.8,272,13,1.0,1.0,0.0,0,0.0,0.0,1.0
+4100848,4689.0,Beeston to West Bridgford January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,256.9,255,13,0.451,1.0,0.0,0,0.0,0.0,1.0
+4100849,4689.0,Shardlow January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,377.1,384,13,0.9766,1.0,0.0,0,0.0,0.0,1.0
+4100845,4689.0,Torksey to Lea January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,701.4,703,13,0.9844,1.0,0.0,0,0.0,0.0,1.0
+4100836,4689.0,Newark on Trent 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,924.7,938,13,0.9819,1.0,0.0,0,0.0,0.0,1.0
+4100838,4689.0,Cromwell January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,150.1,151,13,1.0,1.0,0.0,0,0.0,0.0,1.0
+4100833,4689.0,Collingham January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,1104.0,1108,13,0.9964,1.0,0.0,0,0.0,0.0,1.0
+4100830,4689.0,Beckingham January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,909.8,910,13,0.9978,1.0,0.0,0,0.0,0.0,1.0
+4100829,4689.0,Aston on Trent January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,311.1,311,13,1.0,1.0,0.0,0,0.0,0.0,1.0
+4100821,4689.0,Dunham to Torksey January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,547.0,550,13,1.0,1.0,0.0,0,0.0,0.0,1.0
+4100818,4689.0,Low Marnham January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,208.3,209,13,0.9952,1.0,0.0,0,0.0,0.0,1.0
+4100803,4689.0,Sutton Bonnington January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,151.0,148,13,0.0405,1.0,0.0,0,0.0,0.0,1.0
+4100815,4689.0,Grassthorpe January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,176.3,184,13,0.9348,1.0,0.0,0,0.0,0.0,1.0
+4100809,4689.0,Ratcliffe to Trentlock January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,263.1,266,13,0.9812,1.0,0.0,0,0.0,0.0,1.0
+4100812,4689.0,Hawton January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,111.1,112,13,0.5893,1.0,0.0,0,0.0,0.0,1.0
+4100808,4689.0,Trentlock January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,125.7,128,13,0.9609,1.0,0.0,0,0.0,0.0,1.0
+4100807,4689.0,Bleasby January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,195.5,198,13,0.9242,1.0,0.0,0,0.0,0.0,1.0
+4100802,4689.0,North Muskham January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,179.3,180,13,1.0,1.0,0.0,0,0.0,0.0,1.0
+4100800,4689.0,Besthorpe January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,594.9,596,13,0.9832,1.0,0.0,0,0.0,0.0,1.0
+4100799,4689.0,Farndon January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,246.2,251,13,0.992,1.0,0.0,0,0.0,0.0,1.0
+4100798,4689.0,Trentlock to Beeston January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,793.1,794,13,0.9194,1.0,0.0,0,0.0,0.0,1.0
+4100797,4689.0,South Clifton January 2024,2024,2024-01-02,2024-01-10,13,Survey,main river,551.2,554,13,0.9783,1.0,0.0,0,0.0,0.0,1.0

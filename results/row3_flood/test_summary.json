@@ -1,0 +1,192 @@
+{
+ "params": {
+  "min_share": 0.1,
+  "blocked_share": 0.5,
+  "size_edges_ha": [
+   100,
+   1000,
+   1000000000.0
+  ],
+  "resamples": 2000,
+  "seed": 20261222
+ },
+ "outlines": 59,
+ "events": 12,
+ "capture": {
+  "n": 59,
+  "events": 12,
+  "yes": 53,
+  "share": 0.8983,
+  "ci": [
+   0.8,
+   0.95
+  ]
+ },
+ "capture_where_not_blocked": {
+  "n": 59,
+  "events": 12,
+  "yes": 53,
+  "share": 0.8983,
+  "ci": [
+   0.8,
+   0.95
+  ]
+ },
+ "blocked": {
+  "n": 59,
+  "events": 12,
+  "yes": 0,
+  "share": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ]
+ },
+ "control_flagged": {
+  "n": 21,
+  "events": 8,
+  "yes": 9,
+  "share": 0.4286,
+  "ci": [
+   0.0,
+   0.7143
+  ]
+ },
+ "capture_where_control_exists": {
+  "n": 21,
+  "events": 8,
+  "yes": 19,
+  "share": 0.9048,
+  "ci": [
+   0.7,
+   1.0
+  ]
+ },
+ "event_only_where_control_exists": {
+  "n": 21,
+  "events": 8,
+  "yes": 10,
+  "share": 0.4762,
+  "ci": [
+   0.2105,
+   0.7858
+  ]
+ },
+ "capture_by_size": {
+  "100-1000": {
+   "n": 55,
+   "events": 12,
+   "yes": 49,
+   "share": 0.8909,
+   "ci": [
+    0.7727,
+    0.9464
+   ]
+  },
+  "1000+": {
+   "n": 4,
+   "events": 3,
+   "yes": 4,
+   "share": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "capture_by_year": {
+  "2019": {
+   "n": 10,
+   "events": 4,
+   "yes": 9,
+   "share": 0.9,
+   "ci": [
+    0.8095,
+    1.0
+   ]
+  },
+  "2020": {
+   "n": 11,
+   "events": 4,
+   "yes": 10,
+   "share": 0.9091,
+   "ci": [
+    0.25,
+    1.0
+   ]
+  },
+  "2023": {
+   "n": 7,
+   "events": 1,
+   "yes": 6,
+   "share": 0.8571,
+   "ci": [
+    0.8571,
+    0.8571
+   ]
+  },
+  "2024": {
+   "n": 31,
+   "events": 3,
+   "yes": 28,
+   "share": 0.9032,
+   "ci": [
+    0.75,
+    0.9545
+   ]
+  }
+ },
+ "capture_by_source": {
+  "Aerial Photography": {
+   "n": 27,
+   "events": 9,
+   "yes": 23,
+   "share": 0.8519,
+   "ci": [
+    0.7059,
+    0.9565
+   ]
+  },
+  "Other": {
+   "n": 4,
+   "events": 2,
+   "yes": 3,
+   "share": 0.75,
+   "ci": [
+    0.6667,
+    1.0
+   ]
+  },
+  "Survey": {
+   "n": 25,
+   "events": 4,
+   "yes": 24,
+   "share": 0.96,
+   "ci": [
+    0.9551,
+    1.0
+   ]
+  },
+  "Visual": {
+   "n": 3,
+   "events": 2,
+   "yes": 3,
+   "share": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "flood_share_quartiles": [
+  0.478,
+  0.736,
+  0.984
+ ],
+ "never_seen_share_quartiles": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "no_composite_outlines": 0
+}

@@ -1,0 +1,227 @@
+{
+ "params": {
+  "min_share": 0.1,
+  "headline_min_ha": 100,
+  "size_edges_ha": [
+   10,
+   100,
+   1000,
+   1000000000.0
+  ],
+  "hansen_last_year": 2024,
+  "resamples": 2000,
+  "seed": 20261221
+ },
+ "fires": 767,
+ "arms": {
+  "mcd": {
+   "headline": {
+    "n": 388,
+    "captured": 219,
+    "share": 0.5644,
+    "ci": [
+     0.5258,
+     0.6031
+    ]
+   },
+   "by_size": {
+    "10-100": {
+     "n": 379,
+     "captured": 8,
+     "share": 0.0211,
+     "ci": [
+      0.0079,
+      0.0369
+     ]
+    },
+    "100-1000": {
+     "n": 228,
+     "captured": 81,
+     "share": 0.3553,
+     "ci": [
+      0.2982,
+      0.4123
+     ]
+    },
+    "1000+": {
+     "n": 160,
+     "captured": 138,
+     "share": 0.8625,
+     "ci": [
+      0.8125,
+      0.9062
+     ]
+    }
+   },
+   "by_year": {
+    "2021": {
+     "n": 116,
+     "captured": 80,
+     "share": 0.6897,
+     "ci": [
+      0.6293,
+      0.7586
+     ]
+    },
+    "2022": {
+     "n": 43,
+     "captured": 27,
+     "share": 0.6279,
+     "ci": [
+      0.5116,
+      0.7442
+     ]
+    },
+    "2023": {
+     "n": 145,
+     "captured": 89,
+     "share": 0.6138,
+     "ci": [
+      0.5448,
+      0.6828
+     ]
+    },
+    "2024": {
+     "n": 84,
+     "captured": 23,
+     "share": 0.2738,
+     "ci": [
+      0.2024,
+      0.3571
+     ]
+    }
+   }
+  },
+  "hansen": {
+   "headline": {
+    "n": 388,
+    "captured": 367,
+    "share": 0.9459,
+    "ci": [
+     0.9201,
+     0.9665
+    ]
+   },
+   "by_size": {
+    "10-100": {
+     "n": 379,
+     "captured": 239,
+     "share": 0.6306,
+     "ci": [
+      0.5831,
+      0.6755
+     ]
+    },
+    "100-1000": {
+     "n": 228,
+     "captured": 209,
+     "share": 0.9167,
+     "ci": [
+      0.8772,
+      0.9518
+     ]
+    },
+    "1000+": {
+     "n": 160,
+     "captured": 158,
+     "share": 0.9875,
+     "ci": [
+      0.9688,
+      1.0
+     ]
+    }
+   },
+   "by_year": {
+    "2021": {
+     "n": 116,
+     "captured": 113,
+     "share": 0.9741,
+     "ci": [
+      0.9397,
+      1.0
+     ]
+    },
+    "2022": {
+     "n": 43,
+     "captured": 41,
+     "share": 0.9535,
+     "ci": [
+      0.8837,
+      1.0
+     ]
+    },
+    "2023": {
+     "n": 145,
+     "captured": 139,
+     "share": 0.9586,
+     "ci": [
+      0.9241,
+      0.9862
+     ]
+    },
+    "2024": {
+     "n": 84,
+     "captured": 74,
+     "share": 0.881,
+     "ci": [
+      0.8095,
+      0.9524
+     ]
+    }
+   }
+  }
+ },
+ "diff_mcd_minus_hansen_headline": {
+  "point": -0.3814,
+  "ci": [
+   -0.4227,
+   -0.3351
+  ]
+ },
+ "area_share_quartiles_headline": {
+  "mcd": [
+   0.0,
+   0.247,
+   0.621
+  ]
+ },
+ "outside": {
+  "2021": {
+   "map_burned_ha": 736169,
+   "recorded_ha_all_methods": 863744,
+   "map_burned_inside_records_ha": 671781,
+   "map_burned_outside_records_ha": 34231,
+   "outside_share_of_map_burned": 0.0465,
+   "province_unmapped_share": 0.1156,
+   "perimeters": 446
+  },
+  "2022": {
+   "map_burned_ha": 117169,
+   "recorded_ha_all_methods": 124262,
+   "map_burned_inside_records_ha": 79912,
+   "map_burned_outside_records_ha": 28481,
+   "outside_share_of_map_burned": 0.2431,
+   "province_unmapped_share": 0.1113,
+   "perimeters": 391
+  },
+  "2023": {
+   "map_burned_ha": 1523962,
+   "recorded_ha_all_methods": 3020738,
+   "map_burned_inside_records_ha": 1440444,
+   "map_burned_outside_records_ha": 40931,
+   "outside_share_of_map_burned": 0.0269,
+   "province_unmapped_share": 0.1095,
+   "perimeters": 676
+  },
+  "2024": {
+   "map_burned_ha": 478162,
+   "recorded_ha_all_methods": 908862,
+   "map_burned_inside_records_ha": 281262,
+   "map_burned_outside_records_ha": 183225,
+   "outside_share_of_map_burned": 0.3832,
+   "province_unmapped_share": 0.1097,
+   "perimeters": 438
+  }
+ },
+ "outside_share_all_years": 0.1005
+}

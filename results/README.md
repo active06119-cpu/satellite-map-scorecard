@@ -1,0 +1,13 @@
+# Result files
+
+- `row1_modis_frozen/` – row 1 as frozen. `summary.json` (scorecard numbers), `fires.csv` (one row per GPS fire perimeter of 10 ha or more), `outside.json` (map-burned area outside the record, by year), `download_receipt.json` (hash of the perimeter download, MODIS items per year, missing months).
+- `row1_modis_filled/` – row 1b, same code after adding the three missing months.
+- `row2_30m/` – `2021_*` is GABAM 2021, `2023_*` is the Canada 2023 map.
+- `row3_flood/` – `test_summary.json`, `test_outlines.csv` (one row per flood outline).
+
+Column notes
+
+- In every fire table the columns `mcd_share`, `mcd_near_cells` and so on hold the values of the map under test. In `row2_30m/` that map is the 30 m product, not MODIS; the scoring code was left unchanged, so the column names were too.
+- `mcd_share` – share of the perimeter's 100 m cells that the map marks as burned in the fire year.
+- `hansen_share_y_y1` – share marked as tree cover loss in the fire year or the next year (`hansen_share_y`: fire year only, used for 2024).
+- Flood table: `ev_flood_share` – share of the outline marked as flood water in any composite of the event window; `ctl_*` – the same for the window one year earlier; `*_composites` – number of composites found in the archive for that window.

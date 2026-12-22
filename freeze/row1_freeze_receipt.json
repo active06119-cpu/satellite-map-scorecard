@@ -1,0 +1,23 @@
+{
+ "frozen_at": "2026-12-21",
+ "files": {
+  "src/mcd64.py": "70e0a1ff7862c013f32b33a5783d1fde7a1ace0b2f1f42eabd03615f1b5432b1",
+  "src/score_fire.py": "2cef269a894c8aa7dac6923eac30f34703c1ae18ae39d487c08ad7ad09f3cdc8",
+  "src/summarise.py": "5f6ff781823061db50b81f62ec5d111470bc4d5dd137561a84ea278b1a2237f1",
+  "config/params.json": "2562a43d3a41b4e435b6234e488d022ddfbf29034988cbbe466e697e5909962b",
+  "step1_dev/STEP1.md": "306f89b756f82efcac99405491b8a38bc4d3d4f76d966a8aacbcdbe5e798962f"
+ },
+ "test_years": [
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "box_lonlat": [
+  -140,
+  48,
+  -112,
+  60
+ ],
+ "truth_query": "BC PROT_HISTORICAL_FIRE_POLYS_SP, FIRE_YEAR IN (2021,2022,2023,2024), EPSG:3005, all creation methods downloaded; truth = four GPS methods, >= 10 ha"
+}

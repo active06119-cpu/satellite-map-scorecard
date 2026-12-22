@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-21",
+ "source": "NASA LP DAAC MCD64A1 v061 (HDF4), listed through CMR, box -140,48,-112,60",
+ "months_added": {
+  "2023": [
+   "09"
+  ],
+  "2024": [
+   "07",
+   "11"
+  ]
+ },
+ "tiles": {
+  "2023-09": 12,
+  "2024-07": 11,
+  "2024-11": 11
+ },
+ "burned_cells_before_after": {
+  "2023": [
+   1124208,
+   1568721
+  ],
+  "2024": [
+   246934,
+   534074
+  ]
+ },
+ "unchanged_sha256_prefix": {
+  "score_fire.py": "2cef269a894c",
+  "summarise.py": "5f6ff7818230",
+  "params.json": "2562a43d3a41",
+  "bc_fires_2021_2024.json": "2ed1c9b55f01"
+ },
+ "runs": {
+  "mcd64_fill.py": 1,
+  "score_fire.py": 1,
+  "summarise.py": 1,
+  "reruns": 0
+ },
+ "preregistered": false,
+ "burned_cells_in_month": {
+  "2023-09": 447261,
+  "2024-07": 288179,
+  "2024-11": 105
+ }
+}

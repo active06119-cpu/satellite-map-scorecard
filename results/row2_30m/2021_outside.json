@@ -1,0 +1,11 @@
+{
+ "2021": {
+  "map_burned_ha": 392225,
+  "recorded_ha_all_methods": 863744,
+  "map_burned_inside_records_ha": 384681,
+  "map_burned_outside_records_ha": 5744,
+  "outside_share_of_map_burned": 0.0146,
+  "province_unmapped_share": 0.0001,
+  "perimeters": 446
+ }
+}
