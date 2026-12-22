@@ -1,0 +1,5 @@
+{"frozen": "2026-12-22", "row": "ESA CCI Biomass v7.0 before/after recorded harvest (Quebec RATF 2021-22, 2022-23)",
+ "sha256": {"src/score_change.py": "f64fdaaa47ffec3b7823a62bc7ffb90250e2226613df69a5c891fc16316bb7b5", "src/summarise_change.py": "559fc53c3e99b5fa22ffcc05a4bb1d91be7459aaba9116752f7cf360338ff57c", "config/params.json": "b4e08533cb3640f5c8de1682faa9bbb106053f2dc0fb42381382f5c1ad55e812",
+  "test_units.gpkg (row 6 frame)": "a73222a7842a046fa19e483f5288ef794ae37744254422453c9f3c6dfe4c4d42", "map tiles": "same 40 files as row 8, row8_biomass/freeze/map_tiles_sha256.txt"},
+ "state_at_freeze": "the biomass map has been read inside the 2019-20 development units only; no biomass value has been read inside any 2021-22 or 2022-23 unit. Some test units lie in map cells read at row 8 plots (single cells at plot centres).",
+ "rules_set": "by the assistant, before the map was read in any test unit"}

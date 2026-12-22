@@ -1,7 +1,7 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Eight rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, one biomass row.
+Nine rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in four regions only.
@@ -38,6 +38,30 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 9: how much of a harvest does the biomass map show?
+
+Same map as row 8 (ESA CCI Biomass v7.0), same harvest records as row 6 (Quebec RATF sectors with GPS-surveyed boundaries; 2019-20 file for development, 2021-22 and 2022-23 files for the test).
+For each sector the map is averaged over the cells whose centre lies inside it, in the year before the work started and in the year after it ended. Sectors with fewer than 4 cells are left out.
+The control is the same sector over an equally long window just before the work, when no work is recorded.
+
+| | Sectors | Map before → after (Mg/ha) | Mean relative change | 95% interval | Control window | Development |
+|---|---|---|---|---|---|---|
+| Clearcuts | 2,886 | 144 → 96 | −33.7% | −36.3 to −30.5 | −0.5% | −30.7% |
+| Partial cuts | 289 | 167 → 149 | −10.9% | −12.1 to −8.9 | +1.0% | −12.3% |
+
+| Map value fell by more than | Clearcut sectors | Control window |
+|---|---|---|
+| 20% | 79.1% | 1.5% |
+| 50% | 16.1% | 0.04% |
+| 80% | 0.5% | 0% |
+
+- The map sees the direction: four clearcuts in five drop by more than 20%, which almost never happens without recorded work.
+- It does not see the size. The year after a clearcut the map still shows 96 Mg/ha on average, two thirds of the value before.
+- By sector size: under 5 ha −28%, 5–20 ha −33%, 20 ha and over −38%. Boundary mismatch alone does not explain it.
+- We did not measure what was actually left standing. A clearcut here removes the merchantable trees; saplings, retained trees and uncut patches remain, so the true loss is less than 100% and we cannot say what fraction of it the map shows. In row 6 the Hansen loss map marked 86% of the clearcut area.
+- The map's producers state that its change maps "may be affected by substantial biases" and are for research use. This row points the same way.
+- Left out: 581 sectors with fewer than 4 map cells, 12 that cross a tile edge, 2 with a before value under 20 Mg/ha. One management unit holds 40% of the clearcuts.
 
 ## Row 8: above-ground biomass
 
@@ -206,6 +230,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 10. The forest loss map sees clearcuts (97%) far better than partial cuts (70%) and thinning (50%).
 11. The forest map separates forest from cropland and goes wrong between forest and shrubland (row 7). Grassland and shrubland were also the weak classes in row 4.
 12. In southern Quebec the public biomass map reads about 1.7 times the field value on average (row 8), while both public height maps read low (row 5). A rough check of carbon stock against a public map can lean the wrong way.
+13. The biomass map sees the direction of a harvest but not its size (row 9). Together with row 8: stock read from this map is too high and loss read from it is too small.
 
 ## Limits
 
@@ -216,6 +241,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 9: the biomass left after harvest was not measured; mechanised harvest on Quebec public forest; one map version; differences of yearly maps, not the producers' change product.
 - Row 8: 400 m² plots against 1 ha cells; plots only in stands 7 m or taller; plot biomass comes from species equations applied to measured trees; the map's uncertainty layer was not used; one version only.
 - Row 7: EU only, homogeneous plots of 2,500 m² or more, so the numbers are higher than for the map as a whole; survey two years after the map date, so real clearing is mixed into the misses; class C is not the regulation's forest definition; the 2022 attribute file lacks 11 countries, found before freezing (the row 4 sample has the same gap; its scoring used the polygon class, so its numbers are unaffected).
 - Row 6: mechanised partial cuts on Quebec public forest, not tropical selective logging; development and test share the same management units (the split is by year); a quarter of the partial cuts are in one management unit, hence the wide interval; treatment types were grouped by code prefix and not checked against the provincial manual; loss outside the records was not measured.
@@ -227,6 +253,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/biomass_change/` – `score_change.py` (map mean inside each harvest sector, before and after), `summarise_change.py`, settings. The sectors come from `code/loss/frame.py`.
 - `code/biomass/` – `prep_plots.py` (per-plot biomass from the inventory file, development/test blocks), `sample_agb.py`, `summarise_agb.py`, settings.
 - `code/forest2020/` – `prep_plots.py` (fixed random sample of survey polygons), `sample_gfc.py` (reads the map inside each polygon), `summarise_gfc.py`, settings.
 - `code/loss/` – `frame.py` (harvest units from the yearly files), `score_loss.py`, `summarise_loss.py`, settings.
@@ -275,6 +302,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 6 | `78282a3`, 2026-12-22 02:48 | `ffa671d`, 2026-12-22 02:49 |
 | 7 | `19ac88f`, 2026-12-22 11:31 | `50a3765`, 2026-12-22 11:37 |
 | 8 | `09e1aa7`, 2026-12-22 13:49 | `a005317`, 2026-12-22 13:51 |
+| 9 | `0044f27`, 2026-12-22 15:09 | `4c3cc14`, 2026-12-22 15:11 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 
