@@ -1,10 +1,10 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Nine rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows.
+Ten rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, one crop type row.
 The scoring rules were fixed and committed before the test data was scored.
 
-This is a research note. It is not a product claim, and the numbers describe these maps in four regions only.
+This is a research note. It is not a product claim, and the numbers describe these maps in the regions tested only.
 
 ## Method
 
@@ -38,6 +38,26 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 10: crop type
+
+ESA WorldCereal 2021 v100 (10 m), maize map and winter cereals map (wheat, barley, rye), against the crops farmers declared for each parcel in 2021 (EU farm subsidy declarations, as collected in EuroCrops).
+Development: Austria, Flanders, Latvia, the three places where the map's producers compared the map with 2021 declarations themselves. Test: Slovakia, Slovenia, Lithuania, Estonia, Sweden, North Rhine-Westphalia and Lower Saxony.
+From each file 12,000 parcels were drawn at random; those of 1 ha or more were kept, up to 4,000 per file. All declared crops are in the sample, grassland included.
+The map "calls" a parcel maize (or winter cereal) when at least half of the map cells inside it carry that crop.
+
+| | Found (declared as the crop, map agrees) | 95% interval | False (declared as something else, map calls the crop) | 95% interval | Development |
+|---|---|---|---|---|---|
+| Maize | 2,253 / 2,421 (93.1%) | 91.4–94.3 | 78 / 23,326 (0.3%) | 0.2–0.4 | 93.2% / 0.4% |
+| Winter cereals | 3,152 / 3,440 (91.6%) | 90.0–93.0 | 76 / 18,516 (0.4%) | 0.3–0.5 | 93.7% / 0.4% |
+
+- Of the ten rows, this is the one where the map agrees best with the record.
+- **The record is not fully independent of the map.** WorldCereal was trained in part on European parcel declarations. The seven test files are not in the producers' list of 2021 comparisons, but we could not check whether declarations from these countries, of 2021 or other years, were in the training data. If they were, these numbers are better than the map would do on unseen ground.
+- Winter cereals by declared crop: winter wheat 94%, winter barley 89%, winter rye 82%. By parcel size: under 2 ha 86%, 2–5 ha 93%, 5 ha and over 94%.
+- Of the 288 missed winter cereal parcels, 160 are parcels the map does not show as cropland at all.
+- Maize is confused with other summer crops: sorghum and millet 8 of 20, soybean 10 of 121. Maize in the three northern countries rests on 104 parcels.
+- Set aside by a rule fixed beforehand: spring cereals (7% called winter cereal), oats (8 of 567), triticale (237 of 267), spelt, and declarations that name no species. Lithuania declares cereals only as "winter cereals" or "summer cereals"; of its 1,040 "winter cereals" parcels the map calls 943 (91%) winter cereal.
+- A parcel where map and declaration differ is counted here as a map error. It is not evidence of a wrong declaration.
 
 ## Row 9: how much of a harvest does the biomass map show?
 
@@ -232,15 +252,18 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 12. In southern Quebec the public biomass map reads about 1.7 times the field value on average (row 8), while both public height maps read low (row 5). A rough check of carbon stock against a public map can lean the wrong way.
 13. The biomass map sees the direction of a harvest but not its size (row 9). Together with row 8: stock read from this map is too high and loss read from it is too small.
 
+14. What a public map is good for depends on the question. "Is this field maize?" is answered right nine times in ten (row 10). "How many tonnes, and how much was lost?" is answered badly (rows 8 and 9). The maps see kind better than amount.
+
 ## Limits
 
-- Four regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, southern and central Quebec for tree height and logging. Do not carry the numbers elsewhere.
+- Few regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, forest and crops, southern and central Quebec for tree height, logging and biomass. Do not carry the numbers elsewhere.
 - Row 4: the sample is not area-weighted; the seven-class legend merges classes that the maps define differently (bare, wetland, shrub); WorldCover 2021 is one year older than the survey; we did not check whether either map used LUCAS data in training.
 - The records are not perfect either. GPS fire perimeters are outer boundaries that include unburned islands. Flood outlines are peak extents and are not a census.
 - The 10% capture rule is lenient. It asks "was it found", not "was the area right".
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 10: the record is not fully independent of the map (see the row); parcels of 1 ha or more in seven European regions; rice and small Asian fields were not tested; declarations have errors of their own and carry one crop per parcel; scored per parcel, not by area.
 - Row 9: the biomass left after harvest was not measured; mechanised harvest on Quebec public forest; one map version; differences of yearly maps, not the producers' change product.
 - Row 8: 400 m² plots against 1 ha cells; plots only in stands 7 m or taller; plot biomass comes from species equations applied to measured trees; the map's uncertainty layer was not used; one version only.
 - Row 7: EU only, homogeneous plots of 2,500 m² or more, so the numbers are higher than for the map as a whole; survey two years after the map date, so real clearing is mixed into the misses; class C is not the regulation's forest definition; the 2022 attribute file lacks 11 countries, found before freezing (the row 4 sample has the same gap; its scoring used the polygon class, so its numbers are unaffected).
@@ -253,6 +276,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/croptype/` – `prep_parcels.py` (fixed random sample of declared parcels, crop classes from the HCAT3 code), `sample_map.py` (reads both maps inside each parcel), `summarise_crop.py`, settings.
 - `code/biomass_change/` – `score_change.py` (map mean inside each harvest sector, before and after), `summarise_change.py`, settings. The sectors come from `code/loss/frame.py`.
 - `code/biomass/` – `prep_plots.py` (per-plot biomass from the inventory file, development/test blocks), `sample_agb.py`, `summarise_agb.py`, settings.
 - `code/forest2020/` – `prep_plots.py` (fixed random sample of survey polygons), `sample_gfc.py` (reads the map inside each polygon), `summarise_gfc.py`, settings.
@@ -279,6 +303,8 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Meta / WRI global canopy height maps (Tolan et al. 2024), read from the Data for Good bucket on AWS.
 - GLAD global land cover and land use 2020 v2 (Potapov et al. 2022), University of Maryland.
 - Hansen Global Forest Change v1.12 (Hansen et al. 2013), University of Maryland.
+- ESA WorldCereal 2021 products v100: Zenodo, doi:10.5281/zenodo.7875105 (CC BY 4.0). Van Tricht et al. 2023, Earth System Science Data 15:5491–5515.
+- EuroCrops 2021 country files: Zenodo, doi:10.5281/zenodo.14094196 (CC BY-SA 4.0). Schneider et al. 2023, Scientific Data.
 - ESA CCI Biomass v7.0 (Santoro and Cartus 2026), ESA Climate Change Initiative, free and open access; tiles from the CEDA Archive.
 - Quebec fifth forest inventory temporary sample plots (PET5): Ministère des Ressources naturelles et des Forêts du Québec, forest open data.
 - JRC Global Forest Cover 2020 V4: European Commission, Joint Research Centre (CC BY 4.0). Bourgoin et al. 2026, Earth System Science Data 18:1331–1365.
@@ -303,6 +329,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 7 | `19ac88f`, 2026-12-22 11:31 | `50a3765`, 2026-12-22 11:37 |
 | 8 | `09e1aa7`, 2026-12-22 13:49 | `a005317`, 2026-12-22 13:51 |
 | 9 | `0044f27`, 2026-12-22 15:09 | `4c3cc14`, 2026-12-22 15:11 |
+| 10 | `46763f5`, 2026-12-22 16:21 | `dd05cef`, 2026-12-22 16:23 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 
@@ -311,3 +338,4 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Code (`code/`): MIT, see `LICENSE`.
 - Text and result tables (this README, `results/`, `freeze/`): CC BY 4.0, see `LICENSE-CC-BY-4.0.md`.
 - The result tables contain identifiers and attributes from the British Columbia fire perimeter data and the Environment Agency Recorded Flood Outlines, used under their open government licences (see Data sources).
+- `results/row10_croptype/test_sampled.csv` is derived from EuroCrops (declared crop, area and a point per sampled parcel) and is shared under CC BY-SA 4.0, the licence of that dataset.

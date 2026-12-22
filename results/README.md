@@ -10,6 +10,7 @@
 - `row7_forest2020/` – `test_summary.json`, `test_sampled.csv` (one row per survey polygon: id, area, point attributes where the survey file has them, polygon class `cprn`, country, number of map cells inside, share of them the map calls forest, lon, lat).
 - `row8_biomass/` – `test_summary.json`, `test_sampled.csv` (one row per plot: id, block, plot type, lat, lon, survey year, woody and total above-ground biomass in Mg/ha, stand attributes, map tile, map value at the plot cell, mean of the 3 × 3 cells).
 - `row9_biomass_change/` – `test_summary.json`, `test_scored.csv` (one row per sector: id, management unit, treatment code, family, area, start and end year, the three map years, status, cells, map mean in the earlier, before and after year).
+- `row10_croptype/` – `test_summary.json`, `test_sampled.csv` (one row per parcel: country file, class, declared crop name and HCAT3 code, area, a point inside the parcel, and per map the number of valid cells, the share carrying the crop, the share not cropland, the zone file used).
 
 Column notes
 

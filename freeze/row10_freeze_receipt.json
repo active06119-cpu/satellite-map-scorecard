@@ -1,0 +1,5 @@
+{"frozen": "2026-12-22", "row": "ESA WorldCereal 2021 v100 (maize, winter cereals) vs EuroCrops 2021 farmers' declarations",
+ "sha256": {"src/prep_parcels.py": "998a15f1fcc5c1cb803cc319172d4b1395dfaabd73d6d4fe3b106981fda3da4e", "src/sample_map.py": "1f4f4d7662b7048ebd0df0947c85a162aa17dd585496318acce18a58711f85b1", "src/summarise_crop.py": "45d16cbf6587c67f2058fe948a9b163a8df5f783bc8a7bb34ab821354b44249a", "config/params.json": "ad641de36680516205365b2ea90e799617ab219ff20e85ee929c8f6aa74c67e6",
+  "freeze/map_files_sha256.txt": "4c4c0ffc7421076a489482ae7f91c88955a83586316079eaf6671fbc7babe383", "freeze/declaration_files_sha256.txt": "e1b4eb0192b52b2265417552a9e6e80d4b9b65986053ef38d6e4995d08d8a3f0", "freeze/sample_files_sha256.txt": "843514865f9215081f892badc57884f7f7cce62e2ca5017a1b6b0b9ffc26dce4"},
+ "state_at_freeze": "test parcels drawn and counted by declared crop; the map has been read only in the development files (AT, BE_VLG, LV)",
+ "rules_set": "by the assistant, before the map was read in any test parcel"}

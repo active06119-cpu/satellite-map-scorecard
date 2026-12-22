@@ -1,0 +1,420 @@
+{
+ "params": {
+  "draw_per_file": 12000,
+  "keep_per_file": 4000,
+  "min_ha": 1.0,
+  "sample_seed": 20270102,
+  "map_share": 0.5,
+  "maize_prefixes": [
+   "33010106",
+   "3301090400"
+  ],
+  "winter_cereal_codes": [
+   "3301010101",
+   "3301010201",
+   "3301010301",
+   "3301010401"
+  ],
+  "spring_cereal_codes": [
+   "3301010102",
+   "3301010202",
+   "3301010302",
+   "3301010402"
+  ],
+  "small_grain_prefixes": [
+   "33010101",
+   "33010102",
+   "33010103",
+   "33010104",
+   "33010105",
+   "33010108",
+   "33010110"
+  ],
+  "grid_deg": 0.5,
+  "resamples": 2000,
+  "seed": 20270103
+ },
+ "parcels": 25747,
+ "by_file": {
+  "SK": 4000,
+  "LT": 4000,
+  "EE": 4000,
+  "SE": 4000,
+  "DE_NRW": 4000,
+  "DE_LS": 4000,
+  "SI": 1747
+ },
+ "maize": {
+  "not_read": 0,
+  "found": {
+   "n": 2421,
+   "map_yes": 2253,
+   "share": 0.9306,
+   "ci": [
+    0.9139,
+    0.9433
+   ]
+  },
+  "false": {
+   "n": 23326,
+   "map_yes": 78,
+   "share": 0.0033,
+   "ci": [
+    0.0024,
+    0.0044
+   ]
+  },
+  "found_by_file": {
+   "DE_LS": {
+    "n": 863,
+    "map_yes": 821,
+    "share": 0.9513
+   },
+   "DE_NRW": {
+    "n": 806,
+    "map_yes": 782,
+    "share": 0.9702
+   },
+   "EE": {
+    "n": 38,
+    "map_yes": 24,
+    "share": 0.6316
+   },
+   "LT": {
+    "n": 49,
+    "map_yes": 35,
+    "share": 0.7143
+   },
+   "SE": {
+    "n": 17,
+    "map_yes": 14,
+    "share": 0.8235
+   },
+   "SI": {
+    "n": 280,
+    "map_yes": 258,
+    "share": 0.9214
+   },
+   "SK": {
+    "n": 368,
+    "map_yes": 319,
+    "share": 0.8668
+   }
+  },
+  "false_by_file": {
+   "DE_LS": {
+    "n": 3137,
+    "map_yes": 5,
+    "share": 0.0016
+   },
+   "DE_NRW": {
+    "n": 3194,
+    "map_yes": 17,
+    "share": 0.0053
+   },
+   "EE": {
+    "n": 3962,
+    "map_yes": 7,
+    "share": 0.0018
+   },
+   "LT": {
+    "n": 3951,
+    "map_yes": 3,
+    "share": 0.0008
+   },
+   "SE": {
+    "n": 3983,
+    "map_yes": 11,
+    "share": 0.0028
+   },
+   "SI": {
+    "n": 1467,
+    "map_yes": 6,
+    "share": 0.0041
+   },
+   "SK": {
+    "n": 3632,
+    "map_yes": 29,
+    "share": 0.008
+   }
+  },
+  "found_by_name": {
+   "grain_maize_corn_popcorn": {
+    "n": 1028,
+    "map_yes": 931,
+    "share": 0.9056
+   },
+   "green_silo_maize": {
+    "n": 1393,
+    "map_yes": 1322,
+    "share": 0.949
+   }
+  },
+  "found_by_ha": {
+   "(0.0, 2.0]": {
+    "n": 775,
+    "map_yes": 703,
+    "share": 0.9071
+   },
+   "(2.0, 5.0]": {
+    "n": 1002,
+    "map_yes": 937,
+    "share": 0.9351
+   },
+   "(5.0, 1000000000.0]": {
+    "n": 644,
+    "map_yes": 613,
+    "share": 0.9519
+   }
+  },
+  "false_by_declared_crop": {
+   "fallow_land_not_crop": {
+    "n": 600,
+    "map_yes": 8,
+    "share": 0.0133
+   },
+   "millet_sorghum": {
+    "n": 20,
+    "map_yes": 8,
+    "share": 0.4
+   },
+   "oats": {
+    "n": 567,
+    "map_yes": 6,
+    "share": 0.0106
+   },
+   "soy_soybeans": {
+    "n": 121,
+    "map_yes": 10,
+    "share": 0.0826
+   },
+   "spring_barley": {
+    "n": 806,
+    "map_yes": 10,
+    "share": 0.0124
+   },
+   "winter_common_soft_wheat": {
+    "n": 2209,
+    "map_yes": 5,
+    "share": 0.0023
+   }
+  },
+  "missed_parcels_map_says_not_cropland": 36,
+  "missed_parcels": 168
+ },
+ "wc": {
+  "not_read": 0,
+  "spring_cereal_called_winter_cereal": {
+   "n": 1090,
+   "map_yes": 74,
+   "share": 0.0679
+  },
+  "other_small_grain_called_winter_cereal": {
+   "n": 2701,
+   "map_yes": 1362,
+   "share": 0.5043
+  },
+  "other_small_grain_by_name": {
+   "cereal": {
+    "n": 42,
+    "map_yes": 2,
+    "share": 0.0476
+   },
+   "durum_hard_wheat": {
+    "n": 40,
+    "map_yes": 37,
+    "share": 0.925
+   },
+   "oats": {
+    "n": 567,
+    "map_yes": 8,
+    "share": 0.0141
+   },
+   "rye": {
+    "n": 84,
+    "map_yes": 66,
+    "share": 0.7857
+   },
+   "spring_oats": {
+    "n": 49,
+    "map_yes": 3,
+    "share": 0.0612
+   },
+   "spring_unspecified_cereals": {
+    "n": 145,
+    "map_yes": 0,
+    "share": 0.0
+   },
+   "summer_unspecified_cereals": {
+    "n": 398,
+    "map_yes": 22,
+    "share": 0.0553
+   },
+   "winter_spelt": {
+    "n": 30,
+    "map_yes": 23,
+    "share": 0.7667
+   },
+   "winter_triticale": {
+    "n": 267,
+    "map_yes": 237,
+    "share": 0.8876
+   },
+   "winter_unspecified_cereals": {
+    "n": 1040,
+    "map_yes": 943,
+    "share": 0.9067
+   }
+  },
+  "found": {
+   "n": 3440,
+   "map_yes": 3152,
+   "share": 0.9163,
+   "ci": [
+    0.9004,
+    0.9297
+   ]
+  },
+  "false": {
+   "n": 18516,
+   "map_yes": 76,
+   "share": 0.0041,
+   "ci": [
+    0.003,
+    0.0053
+   ]
+  },
+  "found_by_file": {
+   "DE_LS": {
+    "n": 864,
+    "map_yes": 779,
+    "share": 0.9016
+   },
+   "DE_NRW": {
+    "n": 1026,
+    "map_yes": 958,
+    "share": 0.9337
+   },
+   "EE": {
+    "n": 470,
+    "map_yes": 432,
+    "share": 0.9191
+   },
+   "SE": {
+    "n": 366,
+    "map_yes": 333,
+    "share": 0.9098
+   },
+   "SI": {
+    "n": 190,
+    "map_yes": 165,
+    "share": 0.8684
+   },
+   "SK": {
+    "n": 524,
+    "map_yes": 485,
+    "share": 0.9256
+   }
+  },
+  "false_by_file": {
+   "DE_LS": {
+    "n": 2974,
+    "map_yes": 3,
+    "share": 0.001
+   },
+   "DE_NRW": {
+    "n": 2753,
+    "map_yes": 8,
+    "share": 0.0029
+   },
+   "EE": {
+    "n": 2808,
+    "map_yes": 16,
+    "share": 0.0057
+   },
+   "LT": {
+    "n": 2287,
+    "map_yes": 17,
+    "share": 0.0074
+   },
+   "SE": {
+    "n": 3019,
+    "map_yes": 13,
+    "share": 0.0043
+   },
+   "SI": {
+    "n": 1522,
+    "map_yes": 4,
+    "share": 0.0026
+   },
+   "SK": {
+    "n": 3153,
+    "map_yes": 15,
+    "share": 0.0048
+   }
+  },
+  "found_by_name": {
+   "winter_barley": {
+    "n": 849,
+    "map_yes": 754,
+    "share": 0.8881
+   },
+   "winter_common_soft_wheat": {
+    "n": 2209,
+    "map_yes": 2080,
+    "share": 0.9416
+   },
+   "winter_durum_hard_wheat": {
+    "n": 25,
+    "map_yes": 25,
+    "share": 1.0
+   },
+   "winter_rye": {
+    "n": 357,
+    "map_yes": 293,
+    "share": 0.8207
+   }
+  },
+  "found_by_ha": {
+   "(0.0, 2.0]": {
+    "n": 814,
+    "map_yes": 696,
+    "share": 0.855
+   },
+   "(2.0, 5.0]": {
+    "n": 1287,
+    "map_yes": 1198,
+    "share": 0.9308
+   },
+   "(5.0, 1000000000.0]": {
+    "n": 1339,
+    "map_yes": 1258,
+    "share": 0.9395
+   }
+  },
+  "false_by_declared_crop": {
+   "fallow_land_not_crop": {
+    "n": 600,
+    "map_yes": 14,
+    "share": 0.0233
+   },
+   "pasture_meadow_grassland_grass": {
+    "n": 11171,
+    "map_yes": 16,
+    "share": 0.0014
+   },
+   "temporary_grass": {
+    "n": 72,
+    "map_yes": 5,
+    "share": 0.0694
+   },
+   "winter_rapeseed_rape": {
+    "n": 593,
+    "map_yes": 7,
+    "share": 0.0118
+   }
+  },
+  "missed_parcels_map_says_not_cropland": 160,
+  "missed_parcels": 288
+ }
+}
