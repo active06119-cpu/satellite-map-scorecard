@@ -1,0 +1,6 @@
+{"frozen": "2026-12-22", "row": "Hansen Global Forest Change v1.12 loss year vs Quebec RATF harvest records (GPS-surveyed), partial cuts with clearcuts as reference",
+ "dev": "RATF 2019-20", "test": "RATF 2021-22 and 2022-23",
+ "sha256": {"src/frame.py": "df00facbe9bb6dbf32693f88a3f84c0c8488d45cc7033c96788e5d2ee9a61f77", "src/score_loss.py": "bc16d169fa31b29c7c32e2e42289933be8685e4c61ed645a2448120de7705dbe", "src/summarise_loss.py": "3335f8f982af930a48a8fd105c5ac0f7e52136a966eccc6e892e6040b0ea11f1", "config/params.json": "f30135ca2ed44e08547f07bf0d418992eab9f5c19ce787a512de3858510873a4",
+  "2019-20.zip": "e14b33f71a696d1ec3300918a8464496f89578421160c2865f7d41e6386efeda", "2021-22.zip": "dfbdf87bdd9b26b9ba4d08dfef8b8885ca7b1548d0802326b7ac25152a8c1bfc", "2022-23.zip": "b5724db9fd3783de233443661ffc5385831d7035c90afe78eb40234521062729"},
+ "state_at_freeze": "test units built and counted from the records; the loss map has not been read on any test unit in this row",
+ "rules_set": "before the loss map was read on any test unit"}

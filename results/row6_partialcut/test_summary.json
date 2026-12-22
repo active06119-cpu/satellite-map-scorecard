@@ -1,0 +1,297 @@
+{
+ "params": {
+  "families": {
+   "clearcut": [
+    "CPRS",
+    "CRS",
+    "CPHRS",
+    "CTSP"
+   ],
+   "partial": [
+    "CPI",
+    "EC_",
+    "CJ",
+    "CPR_",
+    "CPR-"
+   ]
+  },
+  "min_ha": 1.0,
+  "max_span_years": 3,
+  "min_share": 0.1,
+  "years_after": 1,
+  "size_edges_ha": [
+   1,
+   5,
+   20,
+   1000000000.0
+  ],
+  "resamples": 2000,
+  "seed": 20261225
+ },
+ "units": 3770,
+ "not_read": 0,
+ "management_units": 46,
+ "families": {
+  "partial": {
+   "n": 320,
+   "captured": 224,
+   "share": 0.7,
+   "event_share_quartiles": [
+    0.064,
+    0.223,
+    0.551
+   ],
+   "before_flagged": 15,
+   "before_share": 0.0469,
+   "area_marked_of_recorded": 0.3378,
+   "ci": [
+    0.5757,
+    0.8333
+   ],
+   "by_size": {
+    "1-5": {
+     "n": 57,
+     "captured": 35,
+     "share": 0.614,
+     "event_share_quartiles": [
+      0.0,
+      0.34,
+      0.574
+     ],
+     "before_flagged": 3,
+     "before_share": 0.0526,
+     "area_marked_of_recorded": 0.339
+    },
+    "5-20": {
+     "n": 89,
+     "captured": 58,
+     "share": 0.6517,
+     "event_share_quartiles": [
+      0.05,
+      0.162,
+      0.518
+     ],
+     "before_flagged": 3,
+     "before_share": 0.0337,
+     "area_marked_of_recorded": 0.2737
+    },
+    "20-1000000000.0": {
+     "n": 174,
+     "captured": 131,
+     "share": 0.7529,
+     "event_share_quartiles": [
+      0.103,
+      0.255,
+      0.56
+     ],
+     "before_flagged": 9,
+     "before_share": 0.0517,
+     "area_marked_of_recorded": 0.3457
+    }
+   },
+   "by_code": {
+    "CPI": {
+     "n": 160,
+     "captured": 136,
+     "share": 0.85,
+     "event_share_quartiles": [
+      0.141,
+      0.395,
+      0.66
+     ],
+     "before_flagged": 8,
+     "before_share": 0.05,
+     "area_marked_of_recorded": 0.4275
+    },
+    "CPR": {
+     "n": 21,
+     "captured": 20,
+     "share": 0.9524,
+     "event_share_quartiles": [
+      0.59,
+      0.727,
+      0.871
+     ],
+     "before_flagged": 2,
+     "before_share": 0.0952,
+     "area_marked_of_recorded": 0.79
+    },
+    "EC": {
+     "n": 135,
+     "captured": 67,
+     "share": 0.4963,
+     "event_share_quartiles": [
+      0.014,
+      0.093,
+      0.26
+     ],
+     "before_flagged": 5,
+     "before_share": 0.037,
+     "area_marked_of_recorded": 0.1984
+    }
+   },
+   "by_file": {
+    "RATF_2021_22.gdb": {
+     "n": 178,
+     "captured": 145,
+     "share": 0.8146,
+     "event_share_quartiles": [
+      0.129,
+      0.294,
+      0.573
+     ],
+     "before_flagged": 12,
+     "before_share": 0.0674,
+     "area_marked_of_recorded": 0.3721
+    },
+    "RATF_2022_23.gdb": {
+     "n": 142,
+     "captured": 79,
+     "share": 0.5563,
+     "event_share_quartiles": [
+      0.021,
+      0.125,
+      0.516
+     ],
+     "before_flagged": 3,
+     "before_share": 0.0211,
+     "area_marked_of_recorded": 0.2823
+    }
+   }
+  },
+  "clearcut": {
+   "n": 3450,
+   "captured": 3347,
+   "share": 0.9701,
+   "event_share_quartiles": [
+    0.777,
+    0.905,
+    0.971
+   ],
+   "before_flagged": 268,
+   "before_share": 0.0777,
+   "area_marked_of_recorded": 0.8649,
+   "ci": [
+    0.9416,
+    0.9856
+   ],
+   "by_size": {
+    "1-5": {
+     "n": 1079,
+     "captured": 1020,
+     "share": 0.9453,
+     "event_share_quartiles": [
+      0.659,
+      0.88,
+      0.977
+     ],
+     "before_flagged": 99,
+     "before_share": 0.0918,
+     "area_marked_of_recorded": 0.7827
+    },
+    "5-20": {
+     "n": 1184,
+     "captured": 1149,
+     "share": 0.9704,
+     "event_share_quartiles": [
+      0.765,
+      0.897,
+      0.969
+     ],
+     "before_flagged": 96,
+     "before_share": 0.0811,
+     "area_marked_of_recorded": 0.8287
+    },
+    "20-1000000000.0": {
+     "n": 1187,
+     "captured": 1178,
+     "share": 0.9924,
+     "event_share_quartiles": [
+      0.846,
+      0.921,
+      0.968
+     ],
+     "before_flagged": 73,
+     "before_share": 0.0615,
+     "area_marked_of_recorded": 0.8762
+    }
+   },
+   "by_code": {
+    "CPRS": {
+     "n": 3239,
+     "captured": 3147,
+     "share": 0.9716,
+     "event_share_quartiles": [
+      0.773,
+      0.901,
+      0.966
+     ],
+     "before_flagged": 231,
+     "before_share": 0.0713,
+     "area_marked_of_recorded": 0.865
+    },
+    "CRS": {
+     "n": 13,
+     "captured": 13,
+     "share": 1.0,
+     "event_share_quartiles": [
+      0.859,
+      0.924,
+      0.992
+     ],
+     "before_flagged": 0,
+     "before_share": 0.0,
+     "area_marked_of_recorded": 0.9506
+    },
+    "CTSP": {
+     "n": 197,
+     "captured": 186,
+     "share": 0.9442,
+     "event_share_quartiles": [
+      0.879,
+      1.0,
+      1.0
+     ],
+     "before_flagged": 37,
+     "before_share": 0.1878,
+     "area_marked_of_recorded": 0.8146
+    }
+   },
+   "by_file": {
+    "RATF_2021_22.gdb": {
+     "n": 1867,
+     "captured": 1840,
+     "share": 0.9855,
+     "event_share_quartiles": [
+      0.807,
+      0.918,
+      0.975
+     ],
+     "before_flagged": 122,
+     "before_share": 0.0653,
+     "area_marked_of_recorded": 0.8766
+    },
+    "RATF_2022_23.gdb": {
+     "n": 1583,
+     "captured": 1507,
+     "share": 0.952,
+     "event_share_quartiles": [
+      0.735,
+      0.888,
+      0.964
+     ],
+     "before_flagged": 146,
+     "before_share": 0.0922,
+     "area_marked_of_recorded": 0.8491
+    }
+   }
+  }
+ },
+ "partial_minus_clearcut": {
+  "point": -0.2701,
+  "ci": [
+   -0.3954,
+   -0.1224
+  ]
+ }
+}

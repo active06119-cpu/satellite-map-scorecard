@@ -1,0 +1,2 @@
+{"families": {"clearcut": ["CPRS", "CRS", "CPHRS", "CTSP"], "partial": ["CPI", "EC_", "CJ", "CPR_", "CPR-"]},
+ "min_ha": 1.0, "max_span_years": 3, "min_share": 0.10, "years_after": 1, "size_edges_ha": [1, 5, 20, 1e9], "resamples": 2000, "seed": 20261225}

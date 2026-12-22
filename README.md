@@ -1,15 +1,15 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Five rows so far: two burned-area rows, one flood row, one land cover row, one tree height row.
+Six rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in four regions only.
 
 ## Method
 
-1. Pick a public map and a government record of the same thing (burned area, flooded area, land cover, tree height).
-2. Use only records that were not derived from satellite images (GPS-tracked fire perimeters; flood outlines from aerial photos and ground survey; a field survey of land cover; airborne lidar).
+1. Pick a public map and a government record of the same thing (burned area, flooded area, land cover, tree height, logging).
+2. Use only records that were not derived from satellite images (GPS-tracked fire perimeters; flood outlines from aerial photos and ground survey; a field survey of land cover; airborne lidar; GPS-surveyed harvest boundaries).
 3. Write the scoring code on earlier years ("development years"), then freeze code and settings (file hashes are in `freeze/`).
 4. Score the test years once. No pass/fail threshold was set.
 
@@ -26,6 +26,8 @@ In row 4, "agrees" means the map's class at the pixel of a surveyed point equals
 | 2a | GABAM annual burned area (30 m, Landsat) | same | 2021 | 116 | 94 (81.0%) | 75.0–87.1% |
 | 2b | Canada 2023 burned area (30 m, Landsat + Sentinel-2) | same | 2023 | 145 | 98 (67.6%) | 60.7–74.5% |
 | 3 | NOAA VIIRS flood map, 5-day composite (375 m) | England Recorded Flood Outlines, non-satellite sources, 100 ha or more | 2019, 2020, 2023, 2024 | 59 | 53 (89.8%) | 80.0–95.0% |
+| 6 | Hansen Global Forest Change v1.12 loss year (30 m) – **partial cuts** | Quebec RATF harvest records, GPS-surveyed boundaries, 1 ha or more | 2021-22, 2022-23 | 320 | 224 (70.0%) | 57.6–83.3% |
+| 6 ref | same map – clearcuts | same | same | 3,450 | 3,347 (97.0%) | 94.2–98.6% |
 | 4a | ESA WorldCover 2021 (10 m) | EU LUCAS 2022 field survey (Copernicus module), random 10,000 plots | 2022 | 9,998 | 6,916 (69.2%) | 68.3–70.1% |
 | 4b | Impact Observatory annual land cover 2022 (10 m) | same | 2022 | 9,999 | 5,940 (59.4%) | 58.4–60.4% |
 
@@ -36,6 +38,27 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 6: does the forest loss map see partial cuts?
+
+The record is the Quebec government's yearly file of work done on public forest (RATF): boundary, treatment code, start and end dates for each sector.
+Only sectors whose boundaries were all surveyed by GPS are used.
+A sector is captured when the map dates loss on more than 10% of its area between the start year of the work and the year after its end.
+Partial cuts are progressive (shelterwood) cuts, commercial thinning and selection cuts, grouped by treatment code prefix. Clearcuts are the reference.
+
+| Partial cut type | Sectors | Captured |
+|---|---|---|
+| Irregular shelterwood (CPI) | 160 | 136 (85%) |
+| Commercial thinning (EC) | 135 | 67 (50%) |
+| Regular shelterwood (CPR) | 21 | 20 (95%) |
+
+- Partial cuts minus clearcuts: −27.0 points (interval −39.5 to −12.2).
+- In partial cuts the map marks 34% of the recorded area; in clearcuts 86%.
+- The same rule applied to an equally long window just before the work flags 4.7% (partial) and 7.8% (clearcut) of sectors.
+- None of the 96 missed partial cuts was dated as loss in a later year: they were missed, not late.
+- The development year (2019-20 file) gave 93.7% for partial cuts. Before freezing we noted that thinning makes up 42% of the test partial cuts against 20% in development. That does not explain all of it: within each type capture is lower too, and lower for work that ended more recently (78%, 68%, 60% for 2021, 2022, 2023). We do not know why. This breakdown was computed after scoring.
+- Capture needs only 10% of the area. Skid trails and landings alone can pass it. This is not a measure of how much wood was removed.
+- A map with no loss marked is not evidence that no logging took place.
 
 ## Row 5: tree height
 
@@ -120,16 +143,18 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 7. A map cannot get right what is smaller than its pixel. Fire capture collapses under 100 ha, land cover agreement under 500 m². A score needs to be stated together with the size of the things it was scored on.
 8. Our own procedure had two gaps of the same kind: a distribution copy with missing months (row 1) and a survey file whose make-up changed between years (row 4). Both could have been seen before freezing.
 9. Both public tree height maps read about 5 m low in Quebec forests. Anything computed from height inherits that. We did not measure carbon.
+10. The forest loss map sees clearcuts (97%) far better than partial cuts (70%) and thinning (50%).
 
 ## Limits
 
-- Four regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, southern and central Quebec for tree height. Do not carry the numbers elsewhere.
+- Four regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, southern and central Quebec for tree height and logging. Do not carry the numbers elsewhere.
 - Row 4: the sample is not area-weighted; the seven-class legend merges classes that the maps define differently (bare, wetland, shrub); WorldCover 2021 is one year older than the survey; we did not check whether either map used LUCAS data in training.
 - The records are not perfect either. GPS fire perimeters are outer boundaries that include unburned islands. Flood outlines are peak extents and are not a census.
 - The 10% capture rule is lenient. It asks "was it found", not "was the area right".
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 6: mechanised partial cuts on Quebec public forest, not tropical selective logging; development and test share the same management units (the split is by year); a quarter of the partial cuts are in one management unit, hence the wide interval; treatment types were grouped by code prefix and not checked against the provincial manual; loss outside the records was not measured.
 - Row 5: boreal and mixed forest with a median height of 12 m; lidar has its own error; logging, fire and growth within the 2-year window are mixed into the error; the class-to-height table for the GLAD map was read from its legend file; we did not check whether the Meta model used Quebec lidar in training. In row 3 the summary code was corrected after the development run (three changes, listed in `results/row3_flood/NOTES.md`); the capture rule was not changed.
 - Scoring reads the map at the centre of 100 m grid cells.
 - The 30 m maps and the flood map have no usable "not observed" class in the scoring, so misses from cloud cannot be separated (in row 3, no outline was cloud-covered throughout).
@@ -138,6 +163,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/loss/` – `frame.py` (harvest units from the yearly files), `score_loss.py`, `summarise_loss.py`, settings.
 - `code/height/` – `prep_plots.py` (sheets and plots), `sample_height.py` (reads lidar and both maps), `file_years.py`, `summarise_height.py`, settings.
 - `code/landcover/` – `prep_points.py` (fixed random sample), `sample_lc.py` (reads both maps), `summarise_lc.py`, settings with the legend mapping.
 - `results/` – summary JSON and one row per fire or flood outline for every row of the scorecard. See `results/README.md`.
@@ -159,6 +185,8 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Impact Observatory / Esri 10 m annual land use land cover (CC BY 4.0), read from AWS open data.
 - Meta / WRI global canopy height maps (Tolan et al. 2024), read from the Data for Good bucket on AWS.
 - GLAD global land cover and land use 2020 v2 (Potapov et al. 2022), University of Maryland.
+- Hansen Global Forest Change v1.12 (Hansen et al. 2013), University of Maryland.
+- RATF (Rapport d'activité technique et financier) 2019-20, 2021-22, 2022-23: Ministère des Ressources naturelles et des Forêts du Québec (CC BY 4.0).
 - Lidar-derived canopy height model (MHC) and acquisition index: Government of Quebec, forest open data.
 - LUCAS Copernicus 2018 and 2022: European Commission, Joint Research Centre (CC BY 4.0). d'Andrimont et al., Earth System Science Data.
 
@@ -175,6 +203,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 3 | `609f40e`, 2026-12-21 22:57 | `477d2c5`, 2026-12-21 23:02 |
 | 4 | `4359dc6`, 2026-12-22 00:49 | `409c647`, 2026-12-22 00:54 |
 | 5 | `eeec9a9`, 2026-12-22 01:31 | `cc31b03`, 2026-12-22 01:37 |
+| 6 | `78282a3`, 2026-12-22 02:48 | `ffa671d`, 2026-12-22 02:49 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 
