@@ -1,7 +1,7 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Seven rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row.
+Eight rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, one biomass row.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in four regions only.
@@ -38,6 +38,37 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 8: above-ground biomass
+
+The map is ESA CCI Biomass v7.0 (100 m, above-ground biomass in Mg/ha, one map per year, made from radar).
+The record is the Quebec government's fifth forest inventory (PET5 file): 400 m² field plots in which every tree was measured, with the government's own per-plot biomass (oven-dry tonnes per hectare).
+The map's definition is the woody parts of living trees (stem, bark, branches) without stump, roots or foliage; the plot value was built from the same components.
+Each plot is compared with the map of its survey year (2015–2024), at the map cell that contains the plot centre.
+Eight of 40 map-sheet blocks were used for development; the 32 others are the test.
+
+| | Test (34,320 plots) | 95% interval | Development |
+|---|---|---|---|
+| Field mean | 110 Mg/ha | | 92 |
+| Map mean | 182 Mg/ha | | 169 |
+| Mean absolute error | 80.0 Mg/ha | 71.8–86.6 | 81.2 |
+| Bias (map minus field) | +72.7 Mg/ha | 62.7–80.8 | +77.3 |
+| Error of one constant (the field mean) at every plot | 34.4 Mg/ha | | 31.6 |
+
+| Field biomass (Mg/ha) | Plots | Mean absolute error | Bias |
+|---|---|---|---|
+| under 50 | 2,791 | 116.0 | +115.4 |
+| 50–100 | 11,685 | 97.8 | +96.4 |
+| 100–150 | 14,089 | 71.2 | +66.6 |
+| 150 and over | 5,755 | 48.3 | +19.0 |
+
+- Plot-to-cell correlation is 0.25. Means of map-sheet blocks (27 blocks with 30 plots or more) correlate at 0.72, but still differ by 62.7 Mg/ha on average.
+- Using the mean of the 3 × 3 cells gives 75.7; adding foliage and stump to the plot value gives 71.6. Neither explains the gap.
+- By year the bias ranges from +51 (2019) to +97 (2015).
+- **What the map's own guide says.** The v7.0 user guide warns that small inventory plots (10–20 m across) limit what can be said about local error and overall bias of a 100 m map, and that such comparisons falsely make the map look as if it overestimates low values and underestimates high ones. The table by field biomass above is therefore partly that artefact; we could not separate how much. The difference of the overall means (110 against 182) is not conditioned on the field value and does not come from that effect. The plots sit only in stands 7 m or taller, which pushes the field value up relative to the cell, not down.
+- The producers' validation report describes "minor over-predictions" in the lower range for boreal forests and saturation near 110 Mg/ha; it gives no figure for Quebec. The guide advises users to evaluate the map in their own area with local field data, which is what this row does.
+- Independence of the record: the algorithm document lists Canada's National Forest Inventory averages for 12 ecozones among its calibration data. It does not mention the Quebec provincial plots.
+- One version, one region (southern Quebec, boreal and mixed forest), stock at one date. Carbon credits are about change, which this row does not measure.
 
 ## Row 7: the 2020 forest baseline map
 
@@ -174,6 +205,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 9. Both public tree height maps read about 5 m low in Quebec forests. Anything computed from height inherits that. We did not measure carbon.
 10. The forest loss map sees clearcuts (97%) far better than partial cuts (70%) and thinning (50%).
 11. The forest map separates forest from cropland and goes wrong between forest and shrubland (row 7). Grassland and shrubland were also the weak classes in row 4.
+12. In southern Quebec the public biomass map reads about 1.7 times the field value on average (row 8), while both public height maps read low (row 5). A rough check of carbon stock against a public map can lean the wrong way.
 
 ## Limits
 
@@ -184,6 +216,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 8: 400 m² plots against 1 ha cells; plots only in stands 7 m or taller; plot biomass comes from species equations applied to measured trees; the map's uncertainty layer was not used; one version only.
 - Row 7: EU only, homogeneous plots of 2,500 m² or more, so the numbers are higher than for the map as a whole; survey two years after the map date, so real clearing is mixed into the misses; class C is not the regulation's forest definition; the 2022 attribute file lacks 11 countries, found before freezing (the row 4 sample has the same gap; its scoring used the polygon class, so its numbers are unaffected).
 - Row 6: mechanised partial cuts on Quebec public forest, not tropical selective logging; development and test share the same management units (the split is by year); a quarter of the partial cuts are in one management unit, hence the wide interval; treatment types were grouped by code prefix and not checked against the provincial manual; loss outside the records was not measured.
 - Row 5: boreal and mixed forest with a median height of 12 m; lidar has its own error; logging, fire and growth within the 2-year window are mixed into the error; the class-to-height table for the GLAD map was read from its legend file; we did not check whether the Meta model used Quebec lidar in training. In row 3 the summary code was corrected after the development run (three changes, listed in `results/row3_flood/NOTES.md`); the capture rule was not changed.
@@ -194,6 +227,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/biomass/` – `prep_plots.py` (per-plot biomass from the inventory file, development/test blocks), `sample_agb.py`, `summarise_agb.py`, settings.
 - `code/forest2020/` – `prep_plots.py` (fixed random sample of survey polygons), `sample_gfc.py` (reads the map inside each polygon), `summarise_gfc.py`, settings.
 - `code/loss/` – `frame.py` (harvest units from the yearly files), `score_loss.py`, `summarise_loss.py`, settings.
 - `code/height/` – `prep_plots.py` (sheets and plots), `sample_height.py` (reads lidar and both maps), `file_years.py`, `summarise_height.py`, settings.
@@ -218,6 +252,8 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Meta / WRI global canopy height maps (Tolan et al. 2024), read from the Data for Good bucket on AWS.
 - GLAD global land cover and land use 2020 v2 (Potapov et al. 2022), University of Maryland.
 - Hansen Global Forest Change v1.12 (Hansen et al. 2013), University of Maryland.
+- ESA CCI Biomass v7.0 (Santoro and Cartus 2026), ESA Climate Change Initiative, free and open access; tiles from the CEDA Archive.
+- Quebec fifth forest inventory temporary sample plots (PET5): Ministère des Ressources naturelles et des Forêts du Québec, forest open data.
 - JRC Global Forest Cover 2020 V4: European Commission, Joint Research Centre (CC BY 4.0). Bourgoin et al. 2026, Earth System Science Data 18:1331–1365.
 - RATF (Rapport d'activité technique et financier) 2019-20, 2021-22, 2022-23: Ministère des Ressources naturelles et des Forêts du Québec (CC BY 4.0).
 - Lidar-derived canopy height model (MHC) and acquisition index: Government of Quebec, forest open data.
@@ -238,6 +274,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 5 | `eeec9a9`, 2026-12-22 01:31 | `cc31b03`, 2026-12-22 01:37 |
 | 6 | `78282a3`, 2026-12-22 02:48 | `ffa671d`, 2026-12-22 02:49 |
 | 7 | `19ac88f`, 2026-12-22 11:31 | `50a3765`, 2026-12-22 11:37 |
+| 8 | `09e1aa7`, 2026-12-22 13:49 | `a005317`, 2026-12-22 13:51 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 

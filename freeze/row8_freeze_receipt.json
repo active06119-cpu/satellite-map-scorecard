@@ -1,0 +1,5 @@
+{"frozen": "2026-12-22", "row": "ESA CCI Biomass v7.0 (100 m) vs Quebec 5th inventory field plots (PET5)",
+ "sha256": {"src/prep_plots.py": "d5cdec0c1930dad625fa7ed4a156de477436a40bb7a4288c90bd3c018652792b", "src/sample_agb.py": "316ef39ef0216c5d67662f9a2e0df494bd60bd71a2b0faa48bd53310d5ba472c", "src/summarise_agb.py": "de9e6a5ff84d85f7b860975569f8d2eab5bb28436388b15306aad394cd9e936b", "config/params.json": "8a41c5e0e8fce524e6cb47a7fce73bbc6551847b2e1f51122082af7f84447698",
+  "PET5_GPKG.zip": "45e66eeb95ea7f3e47aa0840a8a263c1cc2862ccf0b33fd5e007e353ca48174d", "plots.csv": "069b088a39ad00978b19c5b28ffe97cd486a0568fdfe2cf05f434b7a10b8a1bf", "freeze/map_tiles_sha256.txt": "6b08e9d3c6c89457f520be2f7fe04c74425a41bd0a6c65ed963ae634b91e733f"},
+ "state_at_freeze": "the map has been read at the 6,006 development plots only; no map value has been read at any of the 34,328 test plots",
+ "rules_set": "by the assistant, before the map was read at any test plot"}

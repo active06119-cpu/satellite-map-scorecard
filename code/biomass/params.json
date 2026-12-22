@@ -1,0 +1,3 @@
+{"map_version": "v7.0", "map_years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+ "live_states": ["10", "12"], "block_chars": 3, "block_seed": 20261230, "dev_block_share": 0.2,
+ "agb_edges": [0, 50, 100, 150, 100000], "resamples": 2000, "seed": 20261231}
