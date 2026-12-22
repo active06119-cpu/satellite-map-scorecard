@@ -1,0 +1,5 @@
+{"frozen": "2026-12-22", "row": "ESA WorldCover and Impact Observatory annual land cover vs LUCAS Copernicus field survey",
+ "dev": {"survey": "LUCAS 2018 Copernicus", "worldcover": "v100/2020", "io_year": 2018}, "test": {"survey": "LUCAS 2022 Copernicus", "worldcover": "v200/2021", "io_year": 2022},
+ "sha256": {"src/prep_points.py": "ef1d89d9a658c735e594652c461c35653482cfafff285b0cbc47c9a39b2d9415", "src/sample_lc.py": "92e0f4044d542bd6d9b234061207958b6fe839d932db2ab508deb4a8daadd742", "src/summarise_lc.py": "38b52e103c35fbffc44193144e3d66f5726a8f01f1b4191cc6d8ae84fcd03c06", "config/params.json": "9ac6fdcc9d3b231e32f787bac2575418e02189c0f6424094b38889233a09b8c5",
+  "l2022_survey_cop.csv": "c96ca53426127724bb43cbff27f6f268800b7cbb72586e242fe7bbe6d2d4f208", "l2022_survey_cop_poly.gpkg": "bf5ee0e75994e845c92b36c52470d40658559b100fe5c24e2114dbcbd1133ac7", "LUCAS_2018_Copernicus.zip": "f7e13d77799b979577dea1ee6cb174ec643fd04bb2e413b800d4ae5f90f7b382"},
+ "rules_set": "before the test data was laid on any map"}

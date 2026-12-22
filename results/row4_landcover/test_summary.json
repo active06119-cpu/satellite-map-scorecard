@@ -1,0 +1,336 @@
+{
+ "params": {
+  "classes": [
+   "built",
+   "crop",
+   "tree",
+   "lowveg",
+   "bare",
+   "water",
+   "wetland"
+  ],
+  "lucas_to_common": {
+   "A": "built",
+   "B": "crop",
+   "C": "tree",
+   "D": "lowveg",
+   "E": "lowveg",
+   "F": "bare",
+   "G": "water",
+   "H": "wetland"
+  },
+  "wc_to_common": {
+   "10": "tree",
+   "20": "lowveg",
+   "30": "lowveg",
+   "40": "crop",
+   "50": "built",
+   "60": "bare",
+   "70": "other",
+   "80": "water",
+   "90": "wetland",
+   "95": "wetland",
+   "100": "lowveg"
+  },
+  "io_to_common": {
+   "1": "water",
+   "2": "tree",
+   "4": "wetland",
+   "5": "crop",
+   "7": "built",
+   "8": "bare",
+   "9": "other",
+   "11": "lowveg"
+  },
+  "sample_n": 10000,
+  "sample_seed": 20261222,
+  "resamples": 2000,
+  "seed": 20261223
+ },
+ "points": 10000,
+ "truth_counts": {
+  "lowveg": 2992,
+  "crop": 2874,
+  "tree": 2747,
+  "built": 1019,
+  "bare": 296,
+  "wetland": 51,
+  "water": 21
+ },
+ "maps": {
+  "wc": {
+   "pixel": {
+    "n": 9998,
+    "not_read_or_no_class": 2,
+    "agree": 6916,
+    "share": 0.6917,
+    "ci": [
+     0.6828,
+     0.7005
+    ],
+    "by_class": {
+     "built": {
+      "field_n": 1018,
+      "recall": 0.1847,
+      "map_n": 232,
+      "precision": 0.8103
+     },
+     "crop": {
+      "field_n": 2874,
+      "recall": 0.7982,
+      "map_n": 3061,
+      "precision": 0.7494
+     },
+     "tree": {
+      "field_n": 2747,
+      "recall": 0.8806,
+      "map_n": 3562,
+      "precision": 0.6791
+     },
+     "lowveg": {
+      "field_n": 2991,
+      "recall": 0.6687,
+      "map_n": 3074,
+      "precision": 0.6506
+     },
+     "bare": {
+      "field_n": 296,
+      "recall": 0.0135,
+      "map_n": 35,
+      "precision": 0.1143
+     },
+     "water": {
+      "field_n": 21,
+      "recall": 0.1429,
+      "map_n": 18,
+      "precision": 0.1667
+     },
+     "wetland": {
+      "field_n": 51,
+      "recall": 0.1569,
+      "map_n": 16,
+      "precision": 0.5
+     }
+    },
+    "confusion_field_rows_map_cols": [
+     [
+      188,
+      121,
+      411,
+      286,
+      8,
+      2,
+      2
+     ],
+     [
+      9,
+      2294,
+      154,
+      409,
+      8,
+      0,
+      0
+     ],
+     [
+      5,
+      26,
+      2419,
+      295,
+      0,
+      2,
+      0
+     ],
+     [
+      27,
+      412,
+      528,
+      2000,
+      12,
+      7,
+      5
+     ],
+     [
+      3,
+      204,
+      35,
+      47,
+      4,
+      2,
+      1
+     ],
+     [
+      0,
+      1,
+      9,
+      5,
+      3,
+      3,
+      0
+     ],
+     [
+      0,
+      3,
+      6,
+      32,
+      0,
+      2,
+      8
+     ]
+    ]
+   },
+   "mode3x3": {
+    "n": 9998,
+    "not_read_or_no_class": 2,
+    "agree": 6906,
+    "share": 0.6907,
+    "ci": [
+     0.6817,
+     0.6995
+    ]
+   }
+  },
+  "io": {
+   "pixel": {
+    "n": 9999,
+    "not_read_or_no_class": 1,
+    "agree": 5940,
+    "share": 0.5941,
+    "ci": [
+     0.5842,
+     0.604
+    ],
+    "by_class": {
+     "built": {
+      "field_n": 1018,
+      "recall": 0.3723,
+      "map_n": 837,
+      "precision": 0.4528
+     },
+     "crop": {
+      "field_n": 2874,
+      "recall": 0.9033,
+      "map_n": 4846,
+      "precision": 0.5357
+     },
+     "tree": {
+      "field_n": 2747,
+      "recall": 0.767,
+      "map_n": 2768,
+      "precision": 0.7612
+     },
+     "lowveg": {
+      "field_n": 2992,
+      "recall": 0.2848,
+      "map_n": 1488,
+      "precision": 0.5726
+     },
+     "bare": {
+      "field_n": 296,
+      "recall": 0.0068,
+      "map_n": 14,
+      "precision": 0.1429
+     },
+     "water": {
+      "field_n": 21,
+      "recall": 0.1905,
+      "map_n": 40,
+      "precision": 0.1
+     },
+     "wetland": {
+      "field_n": 51,
+      "recall": 0.0,
+      "map_n": 6,
+      "precision": 0.0
+     }
+    },
+    "confusion_field_rows_map_cols": [
+     [
+      379,
+      268,
+      211,
+      145,
+      5,
+      9,
+      1
+     ],
+     [
+      73,
+      2596,
+      51,
+      154,
+      0,
+      0,
+      0
+     ],
+     [
+      104,
+      255,
+      2107,
+      272,
+      1,
+      6,
+      2
+     ],
+     [
+      258,
+      1495,
+      368,
+      852,
+      3,
+      13,
+      3
+     ],
+     [
+      22,
+      216,
+      15,
+      35,
+      2,
+      6,
+      0
+     ],
+     [
+      1,
+      7,
+      4,
+      2,
+      3,
+      4,
+      0
+     ],
+     [
+      0,
+      9,
+      12,
+      28,
+      0,
+      2,
+      0
+     ]
+    ]
+   },
+   "mode3x3": {
+    "n": 9999,
+    "not_read_or_no_class": 1,
+    "agree": 5938,
+    "share": 0.5939,
+    "ci": [
+     0.5843,
+     0.6035
+    ]
+   }
+  }
+ },
+ "wc_minus_io": {
+  "n": 9998,
+  "point": 0.0976,
+  "ci": [
+   0.0878,
+   0.1081
+  ],
+  "both_right": 5121,
+  "only_wc": 1795,
+  "only_io": 819,
+  "neither": 2263
+ }
+}

@@ -1,0 +1,5 @@
+{"classes": ["built", "crop", "tree", "lowveg", "bare", "water", "wetland"],
+ "lucas_to_common": {"A": "built", "B": "crop", "C": "tree", "D": "lowveg", "E": "lowveg", "F": "bare", "G": "water", "H": "wetland"},
+ "wc_to_common": {"10": "tree", "20": "lowveg", "30": "lowveg", "40": "crop", "50": "built", "60": "bare", "70": "other", "80": "water", "90": "wetland", "95": "wetland", "100": "lowveg"},
+ "io_to_common": {"1": "water", "2": "tree", "4": "wetland", "5": "crop", "7": "built", "8": "bare", "9": "other", "11": "lowveg"},
+ "sample_n": 10000, "sample_seed": 20261222, "resamples": 2000, "seed": 20261223}

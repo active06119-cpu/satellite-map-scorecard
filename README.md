@@ -1,29 +1,33 @@
 # Public satellite map scorecard
 
-Three public satellite maps, each scored once against government records that were made without satellites.
+Public satellite maps, each scored once against government records that were made without satellites.
+Four rows so far: two burned-area rows, one flood row, one land cover row.
 The scoring rules were fixed and committed before the test data was scored.
 
-This is a research note. It is not a product claim, and the numbers describe three maps in two regions only.
+This is a research note. It is not a product claim, and the numbers describe these maps in three regions only.
 
 ## Method
 
-1. Pick a public map and a government record of the same thing (burned area, flooded area).
-2. Use only records that were not derived from satellite images (GPS-tracked fire perimeters; flood outlines from aerial photos and ground survey).
+1. Pick a public map and a government record of the same thing (burned area, flooded area, land cover).
+2. Use only records that were not derived from satellite images (GPS-tracked fire perimeters; flood outlines from aerial photos and ground survey; a field survey of land cover).
 3. Write the scoring code on earlier years ("development years"), then freeze code and settings (file hashes are in `freeze/`).
 4. Score the test years once. No pass/fail threshold was set.
 
-"Captured" means the same thing in every row: the map marks more than 10% of the recorded area.
+In rows 1–3, "captured" means the map marks more than 10% of the recorded area.
 This measures whether the map found the event. How much of the area it marked is reported separately.
+In row 4, "agrees" means the map's class at the pixel of a surveyed point equals the class recorded in the field, on a common legend of seven classes.
 
 ## Scorecard
 
-| Row | Public map | Government record | Test years | Records | Captured | 95% interval |
+| Row | Public map | Government record | Test years | Records | Captured / agrees | 95% interval |
 |---|---|---|---|---|---|---|
 | 1 | MODIS burned area MCD64A1 v061 (500 m), as listed on Planetary Computer | British Columbia fire perimeters, GPS-tracked, 100 ha or more | 2021–2024 | 388 | 219 (56.4%) | 52.6–60.3% |
 | 1b | Same map, with three missing months added from the NASA original | same | same | 388 | 257 (66.2%) | 62.1–70.1% |
 | 2a | GABAM annual burned area (30 m, Landsat) | same | 2021 | 116 | 94 (81.0%) | 75.0–87.1% |
 | 2b | Canada 2023 burned area (30 m, Landsat + Sentinel-2) | same | 2023 | 145 | 98 (67.6%) | 60.7–74.5% |
 | 3 | NOAA VIIRS flood map, 5-day composite (375 m) | England Recorded Flood Outlines, non-satellite sources, 100 ha or more | 2019, 2020, 2023, 2024 | 59 | 53 (89.8%) | 80.0–95.0% |
+| 4a | ESA WorldCover 2021 (10 m) | EU LUCAS 2022 field survey (Copernicus module), random 10,000 plots | 2022 | 9,998 | 6,916 (69.2%) | 68.3–70.1% |
+| 4b | Impact Observatory annual land cover 2022 (10 m) | same | 2022 | 9,999 | 5,940 (59.4%) | 58.4–60.4% |
 
 **Row 1 and row 1b.** The frozen result is 56.4%. After scoring, we found that the Planetary Computer catalogue
 did not list MCD64A1 for September 2023, July 2024 and November 2024. July is the peak fire month in British Columbia.
@@ -41,6 +45,32 @@ That map shows tree cover loss of any cause, including logging, so it is not a l
 | 100–1,000 ha | 102/228 (45%) | 45/66 (68%) | 36/79 (46%) |
 | 1,000 ha or more | 155/160 (97%) | 49/50 (98%) | 62/66 (94%) |
 
+## Row 4 by class and by plot size
+
+| Class | Field plots | WorldCover recall / precision | Impact Observatory recall / precision |
+|---|---|---|---|
+| Cropland | 2,874 | 80% / 75% | 90% / 54% |
+| Tree cover | 2,747 | 88% / 68% | 77% / 76% |
+| Low vegetation (grass, shrub) | 2,991 | 67% / 65% | 28% / 57% |
+| Built / artificial | 1,018 | 18% / 81% | 37% / 45% |
+| Bare | 296 | 1% / 11% | 1% / 14% |
+
+Recall: of plots the survey puts in the class, the share the map puts there. Precision: of plots the map puts in the class, the share the survey puts there.
+
+The row 4 headline is not a map-wide area accuracy, and it is low for a reason found after scoring.
+The 2022 survey file contains many plots smaller than a 10 m pixel (37% are under 500 m²; artificial plots have a median area of 12 m²).
+The 2018 file used for development had a quality flag that removed most of these (development result: 80.7% and 68.7%); the 2022 file has no such flag.
+Agreement by plot size, computed after scoring (not pre-registered):
+
+| Plot area | Plots | WorldCover 2021 | Impact Observatory 2022 |
+|---|---|---|---|
+| under 100 m² | 2,216 | 34% | 32% |
+| 100–500 m² | 1,459 | 66% | 49% |
+| 500–2,500 m² | 2,714 | 79% | 63% |
+| 2,500 m² or more | 3,611 | 85% | 78% |
+
+A minimum plot size should have been part of the frozen rules. It was not, so the frozen headline stands as scored.
+
 ## The other direction: what the map marks outside the record
 
 | Row | What was measured | Value |
@@ -52,23 +82,26 @@ That map shows tree cover loss of any cause, including logging, so it is not a l
 The row 3 value is not a false-alarm rate. The flood record is not a census, so we do not know whether those places
 were under water a year earlier. It does mean that a flood flag on this map is not, on its own, evidence of a recorded flood event.
 
-## What the three rows show
+## What the rows show
 
 1. Large events are found and small ones are missed. All three burned-area maps capture 94–98% of fires of 1,000 ha or more and 2–43% of fires under 100 ha.
 2. Finer resolution did not by itself find smaller fires. One of the two 30 m maps captured about the same share as the 500 m MODIS map.
 3. The 30 m burned-area maps mark less area. Their marked area is under half of the recorded area (MODIS: 73–85%), and they mark very little outside the record.
 4. The copy you read matters. Three missing months in one catalogue moved the 2024 capture from 61% to 27%.
 5. The flood map marked 90% of large recorded floods, but the flag also appears outside recorded events.
-6. Development-year and test-year numbers differed a lot (MODIS 39% vs 56%; flood 59% vs 90%). Reporting the development numbers would have been wrong.
+6. Development-year and test-year numbers differed a lot (MODIS 39% vs 56%; flood 59% vs 90%; land cover 81% vs 69%). Reporting the development numbers would have been wrong.
+7. A map cannot get right what is smaller than its pixel. Fire capture collapses under 100 ha, land cover agreement under 500 m². A score needs to be stated together with the size of the things it was scored on.
+8. Our own procedure had two gaps of the same kind: a distribution copy with missing months (row 1) and a survey file whose make-up changed between years (row 4). Both could have been seen before freezing.
 
 ## Limits
 
-- Two regions: British Columbia for fire, English floodplains for flood. Do not carry the numbers elsewhere.
+- Three regions: British Columbia for fire, English floodplains for flood, the European Union for land cover. Do not carry the numbers elsewhere.
+- Row 4: the sample is not area-weighted; the seven-class legend merges classes that the maps define differently (bare, wetland, shrub); WorldCover 2021 is one year older than the survey; we did not check whether either map used LUCAS data in training.
 - The records are not perfect either. GPS fire perimeters are outer boundaries that include unburned islands. Flood outlines are peak extents and are not a census.
 - The 10% capture rule is lenient. It asks "was it found", not "was the area right".
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
-- Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. In row 3 the summary code was corrected after the development run (three changes, listed in `results/row3_flood/NOTES.md`); the capture rule was not changed.
+- Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. In row 3 the summary code was corrected after the development run (three changes, listed in `results/row3_flood/NOTES.md`); the capture rule was not changed.
 - Scoring reads the map at the centre of 100 m grid cells.
 - The 30 m maps and the flood map have no usable "not observed" class in the scoring, so misses from cloud cannot be separated (in row 3, no outline was cloud-covered throughout).
 
@@ -76,6 +109,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/landcover/` – `prep_points.py` (fixed random sample), `sample_lc.py` (reads both maps), `summarise_lc.py`, settings with the legend mapping.
 - `results/` – summary JSON and one row per fire or flood outline for every row of the scorecard. See `results/README.md`.
 - `freeze/` – hashes of the frozen code, settings and input files.
 
@@ -91,6 +125,9 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Hansen Global Forest Change v1.12 (loss year).
 - British Columbia historical fire perimeters: Province of British Columbia, Open Government Licence – British Columbia.
 - Recorded Flood Outlines: Environment Agency, Open Government Licence v3.0.
+- ESA WorldCover 2020 v100 and 2021 v200 (CC BY 4.0), read from the ESA WorldCover bucket on AWS.
+- Impact Observatory / Esri 10 m annual land use land cover (CC BY 4.0), read from AWS open data.
+- LUCAS Copernicus 2018 and 2022: European Commission, Joint Research Centre (CC BY 4.0). d'Andrimont et al., Earth System Science Data.
 
 ## How this was made
 
@@ -103,6 +140,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 1 | `79710ba`, 2026-12-21 17:49 | `f5605a2`, 2026-12-21 18:56 |
 | 2 | `e9d1456`, 2026-12-21 21:26 | `fe2c8fa`, 2026-12-21 21:31 |
 | 3 | `609f40e`, 2026-12-21 22:57 | `477d2c5`, 2026-12-21 23:02 |
+| 4 | `4359dc6`, 2026-12-22 00:49 | `409c647`, 2026-12-22 00:54 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 
