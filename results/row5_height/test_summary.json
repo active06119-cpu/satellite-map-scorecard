@@ -1,0 +1,218 @@
+{
+ "params": {
+  "sheet_seed": 20261223,
+  "dev_sheets": 15,
+  "test_sheets": 60,
+  "plots_per_sheet": 40,
+  "plot_m": 30,
+  "wooded_m": 3.0,
+  "max_year_gap": 2,
+  "glclu_year": 2020,
+  "min_valid_share": 0.9,
+  "height_edges_m": [
+   3,
+   10,
+   20,
+   100
+  ],
+  "resamples": 2000,
+  "seed": 20261224
+ },
+ "plots": 2400,
+ "sheets": 60,
+ "lidar_usable": 2227,
+ "no_lidar_year": 34,
+ "listed_later_than_file": 3,
+ "lidar_wooded": 1890,
+ "lidar_p95_quartiles": [
+  6.3,
+  12.0,
+  16.6
+ ],
+ "maps": {
+  "meta": {
+   "read": 2227,
+   "within_year_gap": 709,
+   "sheets": 35,
+   "wooded": {
+    "n": 591,
+    "mae_m": 5.65,
+    "bias_m": -5.54,
+    "within_5m": 0.4805,
+    "called_unwooded": 0.1624,
+    "r": 0.807,
+    "mae_ci": [
+     4.989,
+     6.277
+    ],
+    "bias_ci": [
+     -6.224,
+     -4.797
+    ]
+   },
+   "unwooded": {
+    "n": 118,
+    "called_wooded": 0.0254
+   },
+   "by_height": {
+    "3-10": {
+     "n": 138,
+     "mae_m": 4.16,
+     "bias_m": -4.07,
+     "within_5m": 0.7174,
+     "called_unwooded": 0.5362,
+     "r": 0.591
+    },
+    "10-20": {
+     "n": 358,
+     "mae_m": 6.09,
+     "bias_m": -5.95,
+     "within_5m": 0.3966,
+     "called_unwooded": 0.0615,
+     "r": 0.541
+    },
+    "20-100": {
+     "n": 95,
+     "mae_m": 6.14,
+     "bias_m": -6.13,
+     "within_5m": 0.4526,
+     "called_unwooded": 0.0,
+     "r": 0.297
+    }
+   },
+   "outside_year_gap_wooded": {
+    "n": 1299,
+    "mae_m": 6.11,
+    "bias_m": -5.98,
+    "within_5m": 0.4026,
+    "called_unwooded": 0.2725,
+    "r": 0.752
+   },
+   "by_leaf": {
+    "NON": {
+     "n": 69,
+     "mae_m": 4.6,
+     "bias_m": -3.94,
+     "within_5m": 0.6377,
+     "called_unwooded": 0.1304,
+     "r": 0.794
+    },
+    "OUI": {
+     "n": 522,
+     "mae_m": 5.79,
+     "bias_m": -5.75,
+     "within_5m": 0.4598,
+     "called_unwooded": 0.1667,
+     "r": 0.804
+    }
+   },
+   "wooded_mean_height": {
+    "n": 591,
+    "mae_m": 3.02,
+    "bias_m": -2.77,
+    "r": 0.874
+   }
+  },
+  "glclu": {
+   "read": 2063,
+   "within_year_gap": 1278,
+   "sheets": 43,
+   "wooded": {
+    "n": 1139,
+    "mae_m": 5.04,
+    "bias_m": -4.22,
+    "within_5m": 0.5935,
+    "called_unwooded": 0.2239,
+    "r": 0.653,
+    "mae_ci": [
+     4.606,
+     5.464
+    ],
+    "bias_ci": [
+     -4.796,
+     -3.614
+    ]
+   },
+   "unwooded": {
+    "n": 139,
+    "called_wooded": 0.0432
+   },
+   "by_height": {
+    "3-10": {
+     "n": 325,
+     "mae_m": 4.54,
+     "bias_m": -3.45,
+     "within_5m": 0.6,
+     "called_unwooded": 0.5477,
+     "r": 0.412
+    },
+    "10-20": {
+     "n": 648,
+     "mae_m": 4.94,
+     "bias_m": -4.06,
+     "within_5m": 0.6049,
+     "called_unwooded": 0.1019,
+     "r": 0.465
+    },
+    "20-100": {
+     "n": 166,
+     "mae_m": 6.42,
+     "bias_m": -6.36,
+     "within_5m": 0.5361,
+     "called_unwooded": 0.0663,
+     "r": -0.185
+    }
+   },
+   "outside_year_gap_wooded": {
+    "n": 725,
+    "mae_m": 4.58,
+    "bias_m": -3.5,
+    "within_5m": 0.651,
+    "called_unwooded": 0.189,
+    "r": 0.629
+   },
+   "by_leaf": {
+    "NON": {
+     "n": 171,
+     "mae_m": 6.11,
+     "bias_m": -4.4,
+     "within_5m": 0.5848,
+     "called_unwooded": 0.2105,
+     "r": 0.465
+    },
+    "OUI": {
+     "n": 968,
+     "mae_m": 4.86,
+     "bias_m": -4.19,
+     "within_5m": 0.595,
+     "called_unwooded": 0.2262,
+     "r": 0.658
+    }
+   }
+  }
+ },
+ "meta_minus_glclu_mae": {
+  "n": 457,
+  "meta": {
+   "n": 457,
+   "mae_m": 5.45,
+   "bias_m": -5.31,
+   "within_5m": 0.5077,
+   "called_unwooded": 0.151,
+   "r": 0.814
+  },
+  "glclu": {
+   "n": 457,
+   "mae_m": 5.07,
+   "bias_m": -4.31,
+   "within_5m": 0.593,
+   "called_unwooded": 0.2057,
+   "r": 0.698
+  },
+  "point": 0.38,
+  "ci": [
+   -0.548,
+   1.25
+  ]
+ }
+}

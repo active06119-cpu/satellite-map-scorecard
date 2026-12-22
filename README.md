@@ -1,15 +1,15 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Four rows so far: two burned-area rows, one flood row, one land cover row.
+Five rows so far: two burned-area rows, one flood row, one land cover row, one tree height row.
 The scoring rules were fixed and committed before the test data was scored.
 
-This is a research note. It is not a product claim, and the numbers describe these maps in three regions only.
+This is a research note. It is not a product claim, and the numbers describe these maps in four regions only.
 
 ## Method
 
-1. Pick a public map and a government record of the same thing (burned area, flooded area, land cover).
-2. Use only records that were not derived from satellite images (GPS-tracked fire perimeters; flood outlines from aerial photos and ground survey; a field survey of land cover).
+1. Pick a public map and a government record of the same thing (burned area, flooded area, land cover, tree height).
+2. Use only records that were not derived from satellite images (GPS-tracked fire perimeters; flood outlines from aerial photos and ground survey; a field survey of land cover; airborne lidar).
 3. Write the scoring code on earlier years ("development years"), then freeze code and settings (file hashes are in `freeze/`).
 4. Score the test years once. No pass/fail threshold was set.
 
@@ -36,6 +36,33 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 5: tree height
+
+Row 5 is in metres, so it has its own table.
+The record is the Quebec government's airborne lidar canopy height model (1 m).
+60 map sheets were drawn at random, with 40 random 30 m squares in each (2,400 plots).
+Plot height is the 95th percentile of the 1 m heights in the square; for the 30 m map it is the class height at the centre.
+A plot is scored when the map's year is within 2 years of the lidar year.
+The headline is the mean absolute error on wooded plots (lidar height 3 m or more).
+
+| Row | Public map | Wooded plots | Mean absolute error | 95% interval | Bias (map − lidar) | Within 5 m |
+|---|---|---|---|---|---|---|
+| 5a | Meta / WRI global canopy height (about 1 m) | 591 | **5.7 m** | 5.0–6.3 | −5.5 m | 48% |
+| 5b | GLAD global land cover 2020, tree height classes (30 m) | 1,139 | **5.0 m** | 4.6–5.5 | −4.2 m | 59% |
+
+| Lidar height | Meta plots | Meta error / bias | Map says under 3 m | GLAD plots | GLAD error / bias | Map says under 3 m |
+|---|---|---|---|---|---|---|
+| 3–10 m | 138 | 4.2 / −4.1 m | 54% | 325 | 4.5 / −3.5 m | 55% |
+| 10–20 m | 358 | 6.1 / −6.0 m | 6% | 648 | 4.9 / −4.1 m | 10% |
+| 20 m or more | 95 | 6.1 / −6.1 m | 0% | 166 | 6.4 / −6.4 m | 7% |
+
+- Both maps read trees about 5 m too low. On the 457 plots scored for both, the difference between them is 0.4 m (interval −0.5 to 1.3).
+- On plots without trees, the maps rarely show trees: 3 of 118 (Meta) and 6 of 139 (GLAD).
+- "95th percentile" is our choice. Compared on the mean height of the square instead, the Meta map's error is 3.0 m (bias −2.8 m, correlation 0.87): it flattens the tree tops more than it misplaces them.
+- The Meta map is built from images taken between 2009 and 2020, so only a third of the usable plots were within 2 years of the lidar. Plots outside that window: 6.1 m (Meta, 1,299 plots), 4.6 m (GLAD, 725 plots).
+- Development sheets (15 sheets) gave 5.9 m and 5.4 m.
+- One Meta tile failed to read (connection reset) and was read again; its 17 plots were all outside the 2-year window, so the headline did not change.
 
 ## Capture by fire size
 
@@ -92,16 +119,18 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 6. Development-year and test-year numbers differed a lot (MODIS 39% vs 56%; flood 59% vs 90%; land cover 81% vs 69%). Reporting the development numbers would have been wrong.
 7. A map cannot get right what is smaller than its pixel. Fire capture collapses under 100 ha, land cover agreement under 500 m². A score needs to be stated together with the size of the things it was scored on.
 8. Our own procedure had two gaps of the same kind: a distribution copy with missing months (row 1) and a survey file whose make-up changed between years (row 4). Both could have been seen before freezing.
+9. Both public tree height maps read about 5 m low in Quebec forests. Anything computed from height inherits that. We did not measure carbon.
 
 ## Limits
 
-- Three regions: British Columbia for fire, English floodplains for flood, the European Union for land cover. Do not carry the numbers elsewhere.
+- Four regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, southern and central Quebec for tree height. Do not carry the numbers elsewhere.
 - Row 4: the sample is not area-weighted; the seven-class legend merges classes that the maps define differently (bare, wetland, shrub); WorldCover 2021 is one year older than the survey; we did not check whether either map used LUCAS data in training.
 - The records are not perfect either. GPS fire perimeters are outer boundaries that include unburned islands. Flood outlines are peak extents and are not a census.
 - The 10% capture rule is lenient. It asks "was it found", not "was the area right".
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
-- Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. In row 3 the summary code was corrected after the development run (three changes, listed in `results/row3_flood/NOTES.md`); the capture rule was not changed.
+- Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 5: boreal and mixed forest with a median height of 12 m; lidar has its own error; logging, fire and growth within the 2-year window are mixed into the error; the class-to-height table for the GLAD map was read from its legend file; we did not check whether the Meta model used Quebec lidar in training. In row 3 the summary code was corrected after the development run (three changes, listed in `results/row3_flood/NOTES.md`); the capture rule was not changed.
 - Scoring reads the map at the centre of 100 m grid cells.
 - The 30 m maps and the flood map have no usable "not observed" class in the scoring, so misses from cloud cannot be separated (in row 3, no outline was cloud-covered throughout).
 
@@ -109,6 +138,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/height/` – `prep_plots.py` (sheets and plots), `sample_height.py` (reads lidar and both maps), `file_years.py`, `summarise_height.py`, settings.
 - `code/landcover/` – `prep_points.py` (fixed random sample), `sample_lc.py` (reads both maps), `summarise_lc.py`, settings with the legend mapping.
 - `results/` – summary JSON and one row per fire or flood outline for every row of the scorecard. See `results/README.md`.
 - `freeze/` – hashes of the frozen code, settings and input files.
@@ -127,6 +157,9 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Recorded Flood Outlines: Environment Agency, Open Government Licence v3.0.
 - ESA WorldCover 2020 v100 and 2021 v200 (CC BY 4.0), read from the ESA WorldCover bucket on AWS.
 - Impact Observatory / Esri 10 m annual land use land cover (CC BY 4.0), read from AWS open data.
+- Meta / WRI global canopy height maps (Tolan et al. 2024), read from the Data for Good bucket on AWS.
+- GLAD global land cover and land use 2020 v2 (Potapov et al. 2022), University of Maryland.
+- Lidar-derived canopy height model (MHC) and acquisition index: Government of Quebec, forest open data.
 - LUCAS Copernicus 2018 and 2022: European Commission, Joint Research Centre (CC BY 4.0). d'Andrimont et al., Earth System Science Data.
 
 ## How this was made
@@ -141,6 +174,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 2 | `e9d1456`, 2026-12-21 21:26 | `fe2c8fa`, 2026-12-21 21:31 |
 | 3 | `609f40e`, 2026-12-21 22:57 | `477d2c5`, 2026-12-21 23:02 |
 | 4 | `4359dc6`, 2026-12-22 00:49 | `409c647`, 2026-12-22 00:54 |
+| 5 | `eeec9a9`, 2026-12-22 01:31 | `cc31b03`, 2026-12-22 01:37 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 

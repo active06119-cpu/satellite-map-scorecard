@@ -1,0 +1,6 @@
+{"frozen": "2026-12-22", "row": "Meta/WRI global canopy height and GLAD 2020 tree height vs Quebec government airborne lidar canopy height model",
+ "sha256": {"src/prep_plots.py": "dbaf4412739098b76850f2d400583e5064005df5bad8798660cb5ab3d7fd2876", "src/sample_height.py": "d06913b95de33467ff8a4dc82248544c5e0c9ee2ffba56ed417242da007ed3c9", "src/file_years.py": "09104ace861b7fc519e46494c13bbfec9ccf7dff4fccdbd58a590b7c09bb38c5", "src/summarise_height.py": "4259aaa9b4a36cdf0ab2636738a94a31595232eacd7a8a72d836c5b535f9075b", "config/params.json": "fc0c8fb9dd3b45ed75b21ffdf5b1b6e88709b3ea2a3506e5a0ec915666476311",
+  "URL_feuillet_ProDer.shp": "190ebe88fe447a5d58dfe023e7e334cd28646df9d2f4958b032fab4adc9be2ed", "Index_Acquisition_Octobre_2026.shp": "a3acfd93ba4c71ee2aef3abd1e5ef9f1fd24f0c6b1dbe5de086de6aef57528ae", "meta_tiles.geojson": "64222bfa5843970106853521b700d17e7c19539defbd0a317d42c1d9c9338222",
+  "test_plots.csv": "d1b6811e066cb069bb4492b9060093ea4704d5cd8c26d16ce90b13a180ade59c"},
+ "state_at_freeze": "test plots drawn; lidar (truth) read for the test plots to compare its make-up with development; no map value read at any test plot",
+ "rules_set": "before any map was read at a test plot"}
