@@ -1,0 +1,142 @@
+{
+ "wetlands": 2400,
+ "read": 2400,
+ "frame": {
+  "0": 117182,
+  "1": 38329,
+  "2": 10566,
+  "3": 2043
+ },
+ "by_size": {
+  "1-5 ha": {
+   "n": 600,
+   "captured": 14,
+   "share_captured": 0.0233,
+   "called_wetland": 0.01,
+   "mean_area_share": 0.0096,
+   "map_calls": {
+    "tree cover": 400,
+    "grassland": 181,
+    "wetland": 6,
+    "shrubland": 6,
+    "water": 4,
+    "bare": 1,
+    "moss": 1,
+    "cropland": 1
+   }
+  },
+  "5-20 ha": {
+   "n": 600,
+   "captured": 24,
+   "share_captured": 0.04,
+   "called_wetland": 0.01,
+   "mean_area_share": 0.012,
+   "map_calls": {
+    "tree cover": 352,
+    "grassland": 224,
+    "shrubland": 11,
+    "wetland": 6,
+    "water": 4,
+    "moss": 2,
+    "built-up": 1
+   }
+  },
+  "20-100 ha": {
+   "n": 600,
+   "captured": 15,
+   "share_captured": 0.025,
+   "called_wetland": 0.0017,
+   "mean_area_share": 0.008,
+   "map_calls": {
+    "tree cover": 365,
+    "grassland": 220,
+    "shrubland": 7,
+    "water": 4,
+    "moss": 2,
+    "wetland": 1,
+    "bare": 1
+   }
+  },
+  "100-1000000000.0 ha": {
+   "n": 600,
+   "captured": 7,
+   "share_captured": 0.0117,
+   "called_wetland": 0.0,
+   "mean_area_share": 0.0046,
+   "map_calls": {
+    "tree cover": 452,
+    "grassland": 116,
+    "shrubland": 31,
+    "moss": 1
+   }
+  }
+ },
+ "headline": {
+  "watershed_groups": 180,
+  "captured": {
+   "value": 0.0271,
+   "ci": [
+    0.0167,
+    0.0385
+   ]
+  },
+  "called": {
+   "value": 0.0094,
+   "ci": [
+    0.0038,
+    0.0159
+   ]
+  },
+  "c90": {
+   "value": 0.01,
+   "ci": [
+    0.0059,
+    0.0145
+   ]
+  }
+ },
+ "mean_class_shares_weighted": {
+  "tree cover": 0.6237,
+  "shrubland": 0.0211,
+  "grassland": 0.3194,
+  "cropland": 0.002,
+  "built-up": 0.0003,
+  "bare": 0.0011,
+  "snow": 0.0,
+  "water": 0.0135,
+  "wetland": 0.01,
+  "mangrove": 0.0,
+  "moss": 0.009
+ },
+ "called_weighted": {
+  "tree cover": 0.6458,
+  "shrubland": 0.0125,
+  "grassland": 0.3208,
+  "cropland": 0.0012,
+  "built-up": 0.0004,
+  "bare": 0.0013,
+  "snow": 0.0,
+  "water": 0.0066,
+  "wetland": 0.0094,
+  "mangrove": 0.0,
+  "moss": 0.0022
+ },
+ "by_latitude": {
+  "(0, 51]": {
+   "n": 106,
+   "share_captured": 0.0283
+  },
+  "(51, 54]": {
+   "n": 541,
+   "share_captured": 0.0055
+  },
+  "(54, 57]": {
+   "n": 600,
+   "share_captured": 0.0133
+  },
+  "(57, 90]": {
+   "n": 1153,
+   "share_captured": 0.0399
+  }
+ }
+}

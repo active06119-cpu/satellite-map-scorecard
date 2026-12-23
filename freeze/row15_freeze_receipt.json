@@ -1,0 +1,14 @@
+{"frozen": "2026-12-23", "row": "ESA WorldCover v200 2021 wetland class vs BC Freshwater Atlas wetlands",
+ "sha256": {
+  "src/frame_wet.py": "2c339504e3dd80ad640c6d619b5b0cda392bfa804e115c7a3cf78b8d79f54906",
+  "src/fetch_wetlands.py": "63df5d1f7e20b7f0bbf1f8db828d6a09f3b90df21b7e9c2cd4aeba08e8ac07cf",
+  "src/score_wet.py": "4c40a585e88671890594e3d7e9990aee827d9b23a5e874b2d0b6ce52ee051f0a",
+  "src/summarise_wet.py": "88c0313dc356d465698c039faa8407ab4872a9498b25f950c2445f892e028778",
+  "config/params.json": "fe2f05be9dd34a42d65c391c1ead8f9aa2386e2dbdb98103ed63e674fc4d9787",
+  "freeze/wetland_table_sha256.txt": "bb81c120e4dcdf093cf5c79d26fc49129e483216ad0681e0fef900b643fac183",
+  "freeze/test_sample.csv": "a6e1187351cdc2e417bb2bde1bdc6e88f3442d81cab5529ce2283ea1700954da",
+  "freeze/frame_counts.json": "a01bcbec7f7eeb91d9ff34a2696bf4623eedcf0c2010e2eb579444dd31046044",
+  "_": ""},
+ "map": "read by range request from the public ESA WorldCover bucket; no local copy, so no file hashes",
+ "state_at_freeze": "test wetlands drawn from the attribute table; their outlines not fetched; the map read only at development wetlands",
+ "rules_set": "by the assistant, before the map was read at any test wetland"}

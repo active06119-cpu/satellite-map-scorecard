@@ -1,7 +1,7 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Fourteen rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, two crop rows, two surface water rows, one elevation row.
+Fifteen rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, two crop rows, two surface water rows, one elevation row, one wetland row.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in the regions tested only.
@@ -38,6 +38,32 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 15: wetlands
+
+ESA WorldCover 2021 v200 (10 m) against the wetlands of the British Columbia Freshwater Atlas (375,178 wetland polygons, same lineage as the lakes of row 11).
+Same split of watershed groups as row 11. Wetlands of 1 ha or more were sampled at random in four size classes, 600 per class in the test; all 2,400 were read.
+A wetland is "captured" when more than 10% of its cells are in the map's wetland class (class 90, "herbaceous wetland").
+
+| | Test | 95% interval | Development |
+|---|---|---|---|
+| **Recorded wetlands captured** (size classes weighted by their number in the record) | **2.7%** | 1.7–3.9 | 0.8% |
+| Wetland is the most frequent class | 0.9% | 0.4–1.6 | 0.02% |
+
+What the map shows in the recorded wetlands (weighted mean share of area): tree cover 62.4%, grassland 31.9%, shrubland 2.1%, water 1.4%, wetland 1.0%, moss and lichen 0.9%.
+
+| Wetland size | Sampled | Captured |
+|---|---|---|
+| 1–5 ha | 600 | 14 (2.3%) |
+| 5–20 ha | 600 | 24 (4.0%) |
+| 20–100 ha | 600 | 15 (2.5%) |
+| 100 ha and over | 600 | 7 (1.2%) |
+
+- **The definitions differ, and this explains a large part of the low figure.** The record's wetland is the swamp and marsh symbol of a topographic map and includes treed and shrubby swamps. The map's class 90 is herbaceous wetland only; a treed wetland is "tree cover" by the map's own definition. We cannot say how much of the gap is definition and how much is omission.
+- The 32% shown as grassland is not explained by the definition: grass-covered wetland should be class 90.
+- Size does not matter here, unlike the lakes of rows 11 and 12. The same map found 88% of the lakes of 1 ha or more in the same region. The class asked for is simply not in the map.
+- For a user: no wetland on a general land cover map does not mean no wetland on the ground.
+- Not measured: the other direction (is a map wetland in the record?), wetlands under 1 ha, dedicated wetland maps. The record is an outline from older mapping; some wetlands have since dried or grown over.
 
 ## Row 14: cropland or grassland?
 
@@ -372,6 +398,8 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 18. Grassland is the weak class whatever the record: against field survey points (row 4) and against farmers' declarations (row 14) the map does worse on grassland (86%) than on crops (96%). Forage grown on arable land and fallow cannot be told apart in a one-year map.
 
+19. A class that the map does not carry is missed at every size: recorded wetlands are 2.7% captured by the wetland class of a general land cover map (row 15), while the same map finds 88% of lakes in the same region (row 12).
+
 ## Limits
 
 - Few regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, forest and crops, southern and central Quebec for tree height, logging and biomass. Do not carry the numbers elsewhere.
@@ -381,6 +409,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 15: British Columbia only; definitions of wetland differ between record and map (see the row); one general land cover map; map read by range request, so no file hashes.
 - Row 14: parcels of 1 ha or more in seven European regions; the call is the most frequent class, which hides mixing at parcel edges; map read by range request, so no file hashes.
 - Row 13: boreal and mixed forest in southern and central Quebec; a surface model used as ground, not a map that claims to be bare earth, and no tree-removed derivative was tested; datums not reconciled; dates differ; both layers read by range request, so no file hashes; open plots include points on lakes.
 - Row 12: as row 11; the map was read by range request from the public bucket, so there are no file hashes for it.
@@ -398,6 +427,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/wetland/` – `frame_wet.py` (sample by size class, row 11 split), `fetch_wetlands.py`, `score_wet.py` (land cover classes inside each wetland), `summarise_wet.py`, settings.
 - `code/crop_grass/` – `sample_wc.py` (land cover classes inside the row 10 parcels), `summarise_cg.py`, settings. The parcels come from `code/croptype/prep_parcels.py`.
 - `code/elevation/` – `sample_dem.py` (lidar ground and map elevation at the row 5 plots), `summarise_dem.py`, settings. The plots come from `code/height/prep_plots.py`.
 - `code/water10m/` – `score_water10.py` (10 m map inside the row 11 lakes), `compare.py` (pairs the two maps lake by lake), settings. Sample and summary code are those of `code/water/`.
@@ -432,7 +462,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Copernicus DEM GLO-30: European Space Agency / Airbus, free licence; read from the Copernicus DEM bucket on AWS. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
 - Lidar-derived terrain model (MNT): Government of Quebec, forest open data.
 - JRC Global Surface Water v1.4 (occurrence 1984–2021): European Commission, Joint Research Centre. Pekel et al. 2016, Nature 540:418–422.
-- Freshwater Atlas lakes: Province of British Columbia, Open Government Licence – British Columbia.
+- Freshwater Atlas lakes and wetlands: Province of British Columbia, Open Government Licence – British Columbia.
 - ESA WorldCereal 2021 products v100: Zenodo, doi:10.5281/zenodo.7875105 (CC BY 4.0). Van Tricht et al. 2023, Earth System Science Data 15:5491–5515.
 - EuroCrops 2021 country files: Zenodo, doi:10.5281/zenodo.14094196 (CC BY-SA 4.0). Schneider et al. 2023, Scientific Data.
 - ESA CCI Biomass v7.0 (Santoro and Cartus 2026), ESA Climate Change Initiative, free and open access; tiles from the CEDA Archive.
@@ -464,6 +494,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 12 | `ef95b77`, 2026-12-23 04:29 | `ff4501f`, 2026-12-23 04:38 |
 | 13 | `26d7bed`, 2026-12-23 06:56; input table hash added in `8a2e445`, 2026-12-23 06:56 | `20a8ab9`, 2026-12-23 07:01 |
 | 14 | `e14bab4`, 2026-12-23 07:24; repeated after the reader fix in `4e3417c`, 2026-12-23 07:33 | `2e3f78a`, 2026-12-23 07:53 |
+| 15 | `36d4b15`, 2026-12-23 10:02 | `e4c0e3e`, 2026-12-23 10:08 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 
