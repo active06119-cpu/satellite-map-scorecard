@@ -1,0 +1,14 @@
+{
+ "frozen": "2026-12-23",
+ "row": "ESA WorldCover v200 2021 cropland and grassland vs EuroCrops 2021 declarations, at the row 10 parcels",
+ "sha256": {
+  "src/sample_wc.py": "f4f4413b0678a34aad0bff1891f2aafa50fd8fdc10064ef9c17fc20893c5e656",
+  "src/summarise_cg.py": "afe38fbbcf5b07a9d86475aef9b6df9159e16c25c664f0d1ce6f71d374d2fccd",
+  "config/params.json": "e19daba5d1bc142a8257b2ce844a8acdf2622d509a594a970ecf15135fefa732",
+  "../row10_croptype/freeze/sample_files_sha256.txt": "843514865f9215081f892badc57884f7f7cce62e2ca5017a1b6b0b9ffc26dce4"
+ },
+ "map": "read by range request from the public ESA WorldCover bucket; no local copy, so no file hashes",
+ "state_at_freeze": "this map has been read only in the development files (AT, BE_VLG, LV); the test parcels were scored against a different map (WorldCereal) in row 10",
+ "rules_set": "by the assistant, before this map was read in any test parcel",
+ "refrozen_note": "The first test run stopped with a geometry error at one parcel with an invalid outline, before writing any output; no test value was seen. sample_wc.py now repairs an invalid outline (buffer by zero) before reading. The earlier hash of sample_wc.py is in the first freeze commit."
+}

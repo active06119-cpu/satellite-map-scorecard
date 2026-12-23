@@ -1,0 +1,4 @@
+{"map": "ESA WorldCover v200 2021", "classes": [10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100],
+ "annual_prefix": "3301", "annual_exclude_prefixes": ["330109", "330111"], "annual_include_codes": ["3301090400"],
+ "grass_prefix": "3302", "map_cropland": 40, "map_grassland": 30,
+ "ha_edges": [0, 2, 5, 1e9], "grid_deg": 0.5, "resamples": 2000, "seed": 20270109}

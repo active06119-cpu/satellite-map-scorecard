@@ -1,0 +1,354 @@
+{
+ "parcels": 25747,
+ "read": 25747,
+ "declared": {
+  "annual_crop": 12396,
+  "grassland": 11171,
+  "set_aside": 2180
+ },
+ "annual_crop": {
+  "found": {
+   "n": 12396,
+   "yes": 11943,
+   "share": 0.9635,
+   "ci": [
+    0.9574,
+    0.9685
+   ]
+  },
+  "map_calls": {
+   "cropland": 11943,
+   "grassland": 368,
+   "tree cover": 83,
+   "bare": 1,
+   "built-up": 1
+  },
+  "mean_share_of_cells_in_class": 0.8968,
+  "by_file": {
+   "DE_LS": {
+    "n": 2410,
+    "yes": 2285,
+    "share": 0.9481
+   },
+   "DE_NRW": {
+    "n": 2497,
+    "yes": 2446,
+    "share": 0.9796
+   },
+   "EE": {
+    "n": 1719,
+    "yes": 1622,
+    "share": 0.9436
+   },
+   "LT": {
+    "n": 2235,
+    "yes": 2167,
+    "share": 0.9696
+   },
+   "SE": {
+    "n": 1192,
+    "yes": 1108,
+    "share": 0.9295
+   },
+   "SI": {
+    "n": 576,
+    "yes": 569,
+    "share": 0.9878
+   },
+   "SK": {
+    "n": 1767,
+    "yes": 1746,
+    "share": 0.9881
+   }
+  },
+  "by_ha": {
+   "(0.0, 2.0]": {
+    "n": 3313,
+    "yes": 3071,
+    "share": 0.927
+   },
+   "(2.0, 5.0]": {
+    "n": 4474,
+    "yes": 4323,
+    "share": 0.9662
+   },
+   "(5.0, 1000000000.0]": {
+    "n": 4609,
+    "yes": 4549,
+    "share": 0.987
+   }
+  },
+  "by_declared_crop": {
+   "beans": {
+    "n": 104,
+    "yes": 103,
+    "share": 0.9904
+   },
+   "buckwheat": {
+    "n": 126,
+    "yes": 113,
+    "share": 0.8968
+   },
+   "grain_maize_corn_popcorn": {
+    "n": 1028,
+    "yes": 1015,
+    "share": 0.9874
+   },
+   "green_silo_maize": {
+    "n": 1393,
+    "yes": 1359,
+    "share": 0.9756
+   },
+   "oats": {
+    "n": 567,
+    "yes": 526,
+    "share": 0.9277
+   },
+   "other_arable_land_crops": {
+    "n": 129,
+    "yes": 69,
+    "share": 0.5349
+   },
+   "peas": {
+    "n": 171,
+    "yes": 170,
+    "share": 0.9942
+   },
+   "potatoes": {
+    "n": 277,
+    "yes": 277,
+    "share": 1.0
+   },
+   "rapeseed_rape": {
+    "n": 282,
+    "yes": 279,
+    "share": 0.9894
+   },
+   "soy_soybeans": {
+    "n": 121,
+    "yes": 121,
+    "share": 1.0
+   },
+   "spring_barley": {
+    "n": 806,
+    "yes": 764,
+    "share": 0.9479
+   },
+   "spring_common_soft_wheat": {
+    "n": 283,
+    "yes": 270,
+    "share": 0.9541
+   },
+   "spring_unspecified_cereals": {
+    "n": 145,
+    "yes": 144,
+    "share": 0.9931
+   },
+   "sugar_beet": {
+    "n": 280,
+    "yes": 280,
+    "share": 1.0
+   },
+   "summer_unspecified_cereals": {
+    "n": 398,
+    "yes": 392,
+    "share": 0.9849
+   },
+   "sunflower": {
+    "n": 118,
+    "yes": 118,
+    "share": 1.0
+   },
+   "winter_barley": {
+    "n": 849,
+    "yes": 837,
+    "share": 0.9859
+   },
+   "winter_common_soft_wheat": {
+    "n": 2209,
+    "yes": 2176,
+    "share": 0.9851
+   },
+   "winter_rapeseed_rape": {
+    "n": 593,
+    "yes": 583,
+    "share": 0.9831
+   },
+   "winter_rye": {
+    "n": 357,
+    "yes": 345,
+    "share": 0.9664
+   },
+   "winter_triticale": {
+    "n": 267,
+    "yes": 259,
+    "share": 0.97
+   },
+   "winter_unspecified_cereals": {
+    "n": 1040,
+    "yes": 1023,
+    "share": 0.9837
+   }
+  }
+ },
+ "grassland": {
+  "found": {
+   "n": 11171,
+   "yes": 9559,
+   "share": 0.8557,
+   "ci": [
+    0.8388,
+    0.872
+   ]
+  },
+  "map_calls": {
+   "grassland": 9559,
+   "cropland": 1192,
+   "tree cover": 385,
+   "wetland": 35
+  },
+  "mean_share_of_cells_in_class": 0.7705,
+  "by_file": {
+   "DE_LS": {
+    "n": 1468,
+    "yes": 1409,
+    "share": 0.9598
+   },
+   "DE_NRW": {
+    "n": 1352,
+    "yes": 1294,
+    "share": 0.9571
+   },
+   "EE": {
+    "n": 1658,
+    "yes": 1394,
+    "share": 0.8408
+   },
+   "LT": {
+    "n": 1563,
+    "yes": 1298,
+    "share": 0.8305
+   },
+   "SE": {
+    "n": 2431,
+    "yes": 1922,
+    "share": 0.7906
+   },
+   "SI": {
+    "n": 1026,
+    "yes": 939,
+    "share": 0.9152
+   },
+   "SK": {
+    "n": 1673,
+    "yes": 1303,
+    "share": 0.7788
+   }
+  },
+  "by_ha": {
+   "(0.0, 2.0]": {
+    "n": 4949,
+    "yes": 4274,
+    "share": 0.8636
+   },
+   "(2.0, 5.0]": {
+    "n": 4163,
+    "yes": 3593,
+    "share": 0.8631
+   },
+   "(5.0, 1000000000.0]": {
+    "n": 2059,
+    "yes": 1692,
+    "share": 0.8218
+   }
+  }
+ },
+ "set_aside": {
+  "alfalfa_lucerne": {
+   "n": 177,
+   "map_calls": {
+    "grassland": 88,
+    "cropland": 88,
+    "tree cover": 1
+   }
+  },
+  "clover": {
+   "n": 273,
+   "map_calls": {
+    "grassland": 164,
+    "cropland": 108,
+    "tree cover": 1
+   }
+  },
+  "fallow_land_not_crop": {
+   "n": 600,
+   "map_calls": {
+    "cropland": 330,
+    "grassland": 258,
+    "tree cover": 11,
+    "bare": 1
+   }
+  },
+  "legumes_harvested_green": {
+   "n": 335,
+   "map_calls": {
+    "grassland": 220,
+    "cropland": 113,
+    "tree cover": 2
+   }
+  },
+  "not_known_and_other": {
+   "n": 65,
+   "map_calls": {
+    "grassland": 36,
+    "tree cover": 11,
+    "water": 9,
+    "cropland": 7,
+    "wetland": 2
+   }
+  },
+  "plants_harvested_green": {
+   "n": 206,
+   "map_calls": {
+    "grassland": 104,
+    "cropland": 101,
+    "tree cover": 1
+   }
+  },
+  "temporary_grass": {
+   "n": 72,
+   "map_calls": {
+    "grassland": 44,
+    "cropland": 27,
+    "tree cover": 1
+   }
+  },
+  "unmaintained": {
+   "n": 68,
+   "map_calls": {
+    "grassland": 44,
+    "cropland": 23,
+    "tree cover": 1
+   }
+  },
+  "vineyards_wine_vine_rebland_grapes": {
+   "n": 96,
+   "map_calls": {
+    "grassland": 70,
+    "cropland": 16,
+    "tree cover": 6,
+    "shrubland": 3,
+    "bare": 1
+   }
+  }
+ },
+ "two_class_agreement": {
+  "n": 23062,
+  "yes": 21502,
+  "share": 0.9324,
+  "ci": [
+   0.9226,
+   0.9411
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Thirteen rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, one crop type row, two surface water rows, one elevation row.
+Fourteen rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, two crop rows, two surface water rows, one elevation row.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in the regions tested only.
@@ -38,6 +38,25 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 14: cropland or grassland?
+
+ESA WorldCover 2021 v200 (10 m), classes cropland and grassland, on the same declared parcels as row 10 (EuroCrops 2021, 1 ha or more; seven test files, 25,747 parcels, all read).
+The map "calls" a parcel by the most frequent class among its cells.
+Declared annual crop = arable crops including silage maize. Declared grassland = "pasture, meadow, grassland". Temporary forage on arable land, fallow, permanent crops and the rest were set aside by a rule fixed beforehand.
+
+| Declared | Parcels | Map agrees | 95% interval | Map calls it instead | Development |
+|---|---|---|---|---|---|
+| Annual crop | 12,396 | 11,943 (**96.3%**) | 95.7–96.9 | grassland 368, tree cover 83 | 96.6% |
+| Grassland | 11,171 | 9,559 (**85.6%**) | 83.9–87.2 | cropland 1,192, tree cover 385, wetland 35 | 86.5% |
+
+- One declared grassland parcel in ten (10.7%) is called cropland.
+- Grassland by file: Lower Saxony 96%, North Rhine-Westphalia 96%, Slovenia 92%, Estonia 84%, Lithuania 83%, Sweden 79%, Slovakia 78%. We cannot tell a difference in the map from a difference in what each country files under "grassland".
+- Annual crops: potatoes, sugar beet, soybean, sunflower 100%; maize, winter wheat, rapeseed 98–99%; oats 93%, buckwheat 90%. Parcels under 2 ha 92.7%, 5 ha and over 98.7%.
+- Set aside, where the map splits: fallow 600 parcels (grassland 258, cropland 330); lucerne 177 (88, 88); clover 273 (164, 108); legumes harvested green 335 (220, 113); temporary grass 72 (44, 27). Vineyards 96 (grassland 70).
+- **"Grassland" means two things.** On the map it is grass that can be seen; in a declaration it is an administrative category. A meadow that was ploughed and reseeded, or just mown, looks like cropland in a one-year map. A mismatch is not always a map error, and it is not evidence of a wrong declaration.
+- The first test run stopped at one parcel with an invalid outline before writing any output. The reader was changed to repair such outlines and the freeze was repeated; no test value had been seen, and the development output is identical before and after the change.
+- The test parcels had been scored against a different map in row 10. We did not check whether WorldCover used farm declarations in training.
 
 ## Row 13: elevation under forest
 
@@ -351,6 +370,8 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 17. The public radar elevation model sees the middle of the trees, not the ground: 4–5 m high on average in forest, 11 m in forest over 20 m tall, and within 0.3 m on open ground (row 13).
 
+18. Grassland is the weak class whatever the record: against field survey points (row 4) and against farmers' declarations (row 14) the map does worse on grassland (86%) than on crops (96%). Forage grown on arable land and fallow cannot be told apart in a one-year map.
+
 ## Limits
 
 - Few regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, forest and crops, southern and central Quebec for tree height, logging and biomass. Do not carry the numbers elsewhere.
@@ -360,6 +381,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 14: parcels of 1 ha or more in seven European regions; the call is the most frequent class, which hides mixing at parcel edges; map read by range request, so no file hashes.
 - Row 13: boreal and mixed forest in southern and central Quebec; a surface model used as ground, not a map that claims to be bare earth, and no tree-removed derivative was tested; datums not reconciled; dates differ; both layers read by range request, so no file hashes; open plots include points on lakes.
 - Row 12: as row 11; the map was read by range request from the public bucket, so there are no file hashes for it.
 - Row 11: British Columbia only, with winter ice and mountain shadow; one 30 m map, no 10 m water map tested; permanent water only; record and map differ in date (see the row); we confirmed the record's lineage from one line of the provincial catalogue and did not re-read the map's paper for its inputs.
@@ -376,6 +398,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/crop_grass/` – `sample_wc.py` (land cover classes inside the row 10 parcels), `summarise_cg.py`, settings. The parcels come from `code/croptype/prep_parcels.py`.
 - `code/elevation/` – `sample_dem.py` (lidar ground and map elevation at the row 5 plots), `summarise_dem.py`, settings. The plots come from `code/height/prep_plots.py`.
 - `code/water10m/` – `score_water10.py` (10 m map inside the row 11 lakes), `compare.py` (pairs the two maps lake by lake), settings. Sample and summary code are those of `code/water/`.
 - `code/water/` – `frame.py` (split of watershed groups, sample by size class), `fetch_lakes.py` (lake outlines from the provincial web service), `score_water.py` (map inside each lake and in a ring around it), `summarise_water.py`, settings.
@@ -440,6 +463,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 11 | `ac69d42`, 2026-12-22 19:27 | `89e1e75`, 2026-12-22 19:29 |
 | 12 | `ef95b77`, 2026-12-23 04:29 | `ff4501f`, 2026-12-23 04:38 |
 | 13 | `26d7bed`, 2026-12-23 06:56; input table hash added in `8a2e445`, 2026-12-23 06:56 | `20a8ab9`, 2026-12-23 07:01 |
+| 14 | `e14bab4`, 2026-12-23 07:24; repeated after the reader fix in `4e3417c`, 2026-12-23 07:33 | `2e3f78a`, 2026-12-23 07:53 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 
@@ -448,4 +472,4 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Code (`code/`): MIT, see `LICENSE`.
 - Text and result tables (this README, `results/`, `freeze/`): CC BY 4.0, see `LICENSE-CC-BY-4.0.md`.
 - The result tables contain identifiers and attributes from the British Columbia fire perimeter data, the British Columbia Freshwater Atlas and the Environment Agency Recorded Flood Outlines, used under their open government licences (see Data sources).
-- `results/row10_croptype/test_sampled.csv` is derived from EuroCrops (declared crop, area and a point per sampled parcel) and is shared under CC BY-SA 4.0, the licence of that dataset.
+- `results/row10_croptype/test_sampled.csv` and `results/row14_crop_grass/test_sampled.csv` are derived from EuroCrops (declared crop, area and a point per sampled parcel) and are shared under CC BY-SA 4.0, the licence of that dataset.
