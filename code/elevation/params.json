@@ -1,0 +1,2 @@
+{"plot_m": 30, "wooded_m": 3.0, "open_m": 1.0, "min_valid_share": 0.9,
+ "height_edges_m": [3, 10, 20, 100], "slope_edges_deg": [0, 5, 15, 90], "resamples": 2000, "seed": 20270108}

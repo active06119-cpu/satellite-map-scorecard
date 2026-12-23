@@ -13,6 +13,7 @@
 - `row10_croptype/` – `test_summary.json`, `test_sampled.csv` (one row per parcel: country file, class, declared crop name and HCAT3 code, area, a point inside the parcel, and per map the number of valid cells, the share carrying the crop, the share not cropland, the zone file used).
 - `row11_water/` – `test_summary.json`, `test_scored.csv` (one row per lake: Freshwater Atlas polygon id, watershed group, area, size class, status, cells, share of cells with water in at least half of the observations, share ever water, mean occurrence, and the same shares for the ring outside the shoreline).
 - `row12_water10m/` – `test_summary.json`, `test_scored.csv` (same columns as row 11; `share` is the share of cells in the water class), `test_compare.json` (the lake-by-lake table).
+- `row13_elevation/` – `test_summary.json` (as frozen), `test_summary_minus1.json` (without the one misread plot), `test_sampled.csv` (one row per plot: id, sheet, lidar year, position, lidar canopy height 95th percentile and mean, lidar ground elevation, share of the plot with lidar, slope, map tile, map elevation `cop`).
 
 Column notes
 

@@ -1,7 +1,7 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Twelve rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, one crop type row, two surface water rows.
+Thirteen rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, one crop type row, two surface water rows, one elevation row.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in the regions tested only.
@@ -38,6 +38,39 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 13: elevation under forest
+
+Copernicus DEM GLO-30 (30 m, from TanDEM-X radar, 2011–2015) against the Quebec government's airborne lidar terrain model (bare earth, 1 m).
+GLO-30 is a surface model: it includes trees and buildings. This row measures the error made when it is used as ground elevation, which is a common use.
+The plots are the 30 m plots of row 5 (random points in lidar sheets; 15 sheets for development, 60 for the test), so each plot already has a lidar canopy height.
+Error = map elevation − lidar ground elevation. Of 2,400 test plots, 2,211 were scored; the rest had lidar over less than 90% of the plot.
+
+| | Plots | Mean error | 95% interval | Mean absolute error | Development |
+|---|---|---|---|---|---|
+| Wooded (lidar canopy 3 m or more), as frozen | 1,875 | **+4.4 m** | 3.4–5.2 | 5.1 m | +5.4 m |
+| Wooded, without one misread plot | 1,874 | +4.7 m | 4.0–5.4 | 4.8 m | |
+| Open (lidar canopy under 1 m) | 236 | **−0.3 m** | −0.6–0.0 | 1.1 m | −0.1 m |
+
+**One misread plot.** At one plot whose longitude rounds to exactly −72.0, our code opened the neighbouring map tile and read 0 (error −547 m). This is a fault of our tile selection, not of the map. The frozen number stands; the second line leaves that plot out and was not pre-registered. The tables below leave it out.
+
+| Lidar canopy height | Plots | Mean error | Plots where the map is more than 5 m high |
+|---|---|---|---|
+| 3–10 m | 555 | +1.0 m | 1% |
+| 10–20 m | 1,081 | +5.2 m | 49% |
+| 20 m and over | 238 | +10.9 m | 91% |
+
+| Slope (wooded plots) | Plots | Mean error |
+|---|---|---|
+| under 5° | 1,026 | +3.9 m |
+| 5–15° | 663 | +5.2 m |
+| 15° and over | 185 | +7.1 m |
+
+- The error follows the trees: correlation 0.82 with the plot's mean canopy height, +0.69 m per metre of mean canopy height. The map sits somewhat above half of the mean canopy height.
+- On open ground the map is close: −0.3 m on average, about 1 m absolute error.
+- Used as ground elevation, the map puts a step of 5–10 m at forest edges that is not in the terrain. Flow paths, flood extents and slopes computed from it inherit that step.
+- **The vertical datums differ and were not reconciled.** The map is in EGM2008; the lidar model is in a Canadian datum, which we did not confirm from a document. Part of the −0.3 m on open ground is this difference. The wooded figure is safer read as "wooded minus open", about 5 m.
+- **Dates differ.** Map 2011–2015, lidar 2016–2025. Forest cut or grown in between is mixed in. Means by lidar year range from +2.5 to +7.8 m, and year is tangled with region.
 
 ## Row 12: the same lakes on a 10 m map
 
@@ -316,6 +349,8 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 16. A finer map lowers the size threshold but does not remove it: on the same lakes the 10 m map finds 84% of 1–5 ha lakes (30 m: 64%) and 24% of 0.1–0.5 ha lakes (row 12).
 
+17. The public radar elevation model sees the middle of the trees, not the ground: 4–5 m high on average in forest, 11 m in forest over 20 m tall, and within 0.3 m on open ground (row 13).
+
 ## Limits
 
 - Few regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, forest and crops, southern and central Quebec for tree height, logging and biomass. Do not carry the numbers elsewhere.
@@ -325,6 +360,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 13: boreal and mixed forest in southern and central Quebec; a surface model used as ground, not a map that claims to be bare earth, and no tree-removed derivative was tested; datums not reconciled; dates differ; both layers read by range request, so no file hashes; open plots include points on lakes.
 - Row 12: as row 11; the map was read by range request from the public bucket, so there are no file hashes for it.
 - Row 11: British Columbia only, with winter ice and mountain shadow; one 30 m map, no 10 m water map tested; permanent water only; record and map differ in date (see the row); we confirmed the record's lineage from one line of the provincial catalogue and did not re-read the map's paper for its inputs.
 - Row 10: the record is not fully independent of the map (see the row); parcels of 1 ha or more in seven European regions; rice and small Asian fields were not tested; declarations have errors of their own and carry one crop per parcel; scored per parcel, not by area.
@@ -340,6 +376,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/elevation/` – `sample_dem.py` (lidar ground and map elevation at the row 5 plots), `summarise_dem.py`, settings. The plots come from `code/height/prep_plots.py`.
 - `code/water10m/` – `score_water10.py` (10 m map inside the row 11 lakes), `compare.py` (pairs the two maps lake by lake), settings. Sample and summary code are those of `code/water/`.
 - `code/water/` – `frame.py` (split of watershed groups, sample by size class), `fetch_lakes.py` (lake outlines from the provincial web service), `score_water.py` (map inside each lake and in a ring around it), `summarise_water.py`, settings.
 - `code/croptype/` – `prep_parcels.py` (fixed random sample of declared parcels, crop classes from the HCAT3 code), `sample_map.py` (reads both maps inside each parcel), `summarise_crop.py`, settings.
@@ -369,6 +406,8 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Meta / WRI global canopy height maps (Tolan et al. 2024), read from the Data for Good bucket on AWS.
 - GLAD global land cover and land use 2020 v2 (Potapov et al. 2022), University of Maryland.
 - Hansen Global Forest Change v1.12 (Hansen et al. 2013), University of Maryland.
+- Copernicus DEM GLO-30: European Space Agency / Airbus, free licence; read from the Copernicus DEM bucket on AWS. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- Lidar-derived terrain model (MNT): Government of Quebec, forest open data.
 - JRC Global Surface Water v1.4 (occurrence 1984–2021): European Commission, Joint Research Centre. Pekel et al. 2016, Nature 540:418–422.
 - Freshwater Atlas lakes: Province of British Columbia, Open Government Licence – British Columbia.
 - ESA WorldCereal 2021 products v100: Zenodo, doi:10.5281/zenodo.7875105 (CC BY 4.0). Van Tricht et al. 2023, Earth System Science Data 15:5491–5515.
@@ -400,6 +439,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 10 | `46763f5`, 2026-12-22 16:21 | `dd05cef`, 2026-12-22 16:23 |
 | 11 | `ac69d42`, 2026-12-22 19:27 | `89e1e75`, 2026-12-22 19:29 |
 | 12 | `ef95b77`, 2026-12-23 04:29 | `ff4501f`, 2026-12-23 04:38 |
+| 13 | `26d7bed`, 2026-12-23 06:56; input table hash added in `8a2e445`, 2026-12-23 06:56 | `20a8ab9`, 2026-12-23 07:01 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 

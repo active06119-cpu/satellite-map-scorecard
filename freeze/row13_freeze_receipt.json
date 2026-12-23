@@ -1,0 +1,15 @@
+{
+ "frozen": "2026-12-23",
+ "row": "Copernicus DEM GLO-30 vs Quebec airborne lidar terrain model, at the row 5 plots",
+ "sha256": {
+  "src/sample_dem.py": "e89e7690938f16389a2ec41e0577fc7477ab101786209d7cd45a41eec9800a8b",
+  "src/summarise_dem.py": "8bb86d142e87be1024887aa1e9a41031a9e1eebbb16cc1fe7550c313cc68bc5d",
+  "config/params.json": "37aeb5927e3a412a6c1843a2dd145f3d6836275332c0939f0cde0083e7f81f04",
+  "../row5_height/test/results/test_sampled.csv": "11e31d1b80d9f2d37f813191bc14d1a0bb1d258e3ee8fa244c3cf0e34829c395",
+  "row 5 working table with the lidar file address per plot (input used; not in the repository)": "e3d812d4bf15fc2ae68927f7df4d1a1b292e6167e3635de8c940a7aac21555a6"
+ },
+ "maps": "both layers are read by range request from their public servers; no local copies, so no file hashes",
+ "state_at_freeze": "neither the lidar terrain model nor the elevation map has been read at any test plot; the lidar canopy height of the test plots was read in row 5",
+ "rules_set": "by the assistant, before either layer was read at a test plot",
+ "input_note": "The committed row 5 table lacks the lidar file address. The working copy with that column is used as input; plot ids, coordinates and lidar canopy values were checked equal to the committed table (2,400 plots, zero differences)."
+}
