@@ -1,7 +1,7 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Eleven rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, one crop type row, one surface water row.
+Twelve rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, one crop type row, two surface water rows.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in the regions tested only.
@@ -38,6 +38,39 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 12: the same lakes on a 10 m map
+
+ESA WorldCover 2021 v200 (10 m, Sentinel-1 and Sentinel-2), class "permanent water bodies", laid on the same 3,600 lakes as row 11 with the same rules.
+
+**Lakes of 1 ha or more captured: 88.2% (95% interval 85.8–90.4).** The 30 m map of row 11: 74.0%. Development: 86.2%.
+
+| Lake size | 10 m map captured | 30 m map captured | 10 m: mean share of lake area marked | 30 m |
+|---|---|---|---|---|
+| 0.1–0.5 ha | 145 / 600 (24.2%) | 2.7% | 10.9% | 1.2% |
+| 0.5–1 ha | 371 / 600 (61.8%) | 27.9% | 33.8% | 10.7% |
+| 1–5 ha | 501 / 600 (83.5%) | 63.6% | 54.7% | 28.1% |
+| 5–20 ha | 583 / 600 (97.2%) | 94.1% | 80.0% | 60.6% |
+| 20–100 ha | 596 / 600 (99.3%) | 98.8% | 89.6% | 77.3% |
+| 100 ha and over | 599 / 600 (99.8%) | 99.5% | 95.1% | 89.3% |
+
+Lake by lake, on the 3,579 lakes read in both maps:
+
+| Lake size | Both | 30 m only | 10 m only | Neither |
+|---|---|---|---|---|
+| 0.1–0.5 ha | 14 | 2 | 131 | 451 |
+| 0.5–1 ha | 160 | 7 | 209 | 222 |
+| 1–5 ha | 380 | 1 | 120 | 98 |
+| 5–20 ha | 558 | 5 | 23 | 12 |
+| 20–100 ha | 591 | 1 | 4 | 3 |
+| 100 ha and over | 584 | 0 | 2 | 1 |
+
+- The break moves from about 5 ha to about 1 ha. Under 1 ha the 10 m map is still weak.
+- Almost every lake the 30 m map finds, the 10 m map finds too (16 exceptions); the 10 m map finds 489 more.
+- Three quarters of the smallest lakes are missed by both maps. Some of these may no longer be water; this data cannot tell.
+- Water in the ring outside the shoreline: 1.7% (30 m map 0.9%). Part of the rise is other lakes and rivers in the ring that the finer map also sees.
+- **Not a pure effect of cell size.** The two maps differ in satellite, in period (one year against 1984–2021) and in method.
+- The test lakes had already been scored against the 30 m map in row 11. No rule was changed after that, but this is not a separate pre-registration for the 10 m map.
 
 ## Row 11: surface water
 
@@ -281,6 +314,8 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 15. The size below which a map stops seeing things can be measured. For the 30 m water map it is about 5 ha (row 11). Fires (row 1) and partial cuts (row 6) showed the same shape.
 
+16. A finer map lowers the size threshold but does not remove it: on the same lakes the 10 m map finds 84% of 1–5 ha lakes (30 m: 64%) and 24% of 0.1–0.5 ha lakes (row 12).
+
 ## Limits
 
 - Few regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, forest and crops, southern and central Quebec for tree height, logging and biomass. Do not carry the numbers elsewhere.
@@ -290,6 +325,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 12: as row 11; the map was read by range request from the public bucket, so there are no file hashes for it.
 - Row 11: British Columbia only, with winter ice and mountain shadow; one 30 m map, no 10 m water map tested; permanent water only; record and map differ in date (see the row); we confirmed the record's lineage from one line of the provincial catalogue and did not re-read the map's paper for its inputs.
 - Row 10: the record is not fully independent of the map (see the row); parcels of 1 ha or more in seven European regions; rice and small Asian fields were not tested; declarations have errors of their own and carry one crop per parcel; scored per parcel, not by area.
 - Row 9: the biomass left after harvest was not measured; mechanised harvest on Quebec public forest; one map version; differences of yearly maps, not the producers' change product.
@@ -304,6 +340,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/water10m/` – `score_water10.py` (10 m map inside the row 11 lakes), `compare.py` (pairs the two maps lake by lake), settings. Sample and summary code are those of `code/water/`.
 - `code/water/` – `frame.py` (split of watershed groups, sample by size class), `fetch_lakes.py` (lake outlines from the provincial web service), `score_water.py` (map inside each lake and in a ring around it), `summarise_water.py`, settings.
 - `code/croptype/` – `prep_parcels.py` (fixed random sample of declared parcels, crop classes from the HCAT3 code), `sample_map.py` (reads both maps inside each parcel), `summarise_crop.py`, settings.
 - `code/biomass_change/` – `score_change.py` (map mean inside each harvest sector, before and after), `summarise_change.py`, settings. The sectors come from `code/loss/frame.py`.
@@ -362,6 +399,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 9 | `0044f27`, 2026-12-22 15:09 | `4c3cc14`, 2026-12-22 15:11 |
 | 10 | `46763f5`, 2026-12-22 16:21 | `dd05cef`, 2026-12-22 16:23 |
 | 11 | `ac69d42`, 2026-12-22 19:27 | `89e1e75`, 2026-12-22 19:29 |
+| 12 | `ef95b77`, 2026-12-23 04:29 | `ff4501f`, 2026-12-23 04:38 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 

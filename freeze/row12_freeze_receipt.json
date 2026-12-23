@@ -1,0 +1,6 @@
+{"frozen": "2026-12-23", "row": "ESA WorldCover v200 2021 (10 m) water class vs BC Freshwater Atlas lakes, same lakes as row 11",
+ "sha256": {"src/score_water10.py": "79ff74c820911e1eb71fc7e0d11751ecb6f0b83526811ea5ab4e5bcb3f18d879", "src/compare.py": "aefe64651668d470a921d225f0623d41f060fdb8d82a8a9a676db3a586f9195f", "config/params.json": "f38011b32ffb29ca8142207bde2ab0f8d13acf9b11435df73720670235e67877",
+  "../row11_water/src/summarise_water.py": "8b78854b5aeb460a17a9b009d1fb3245667ff4f7457a1eaf84a86c62913f37c7", "../row11_water/freeze/test_sample.csv": "fdabbef4028a6fb092dc647b27120a68473f32359bda36dcba24287b2f226a5c", "../row11_water/freeze/frame_counts.json": "2d10d17c00465a8ed3ee25d89fc2e0bba563364a2571da2618970c1bfd0de93c"},
+ "map": "read by range request from the public ESA WorldCover bucket; no local copy, so no file hashes",
+ "state_at_freeze": "the 10 m map has been read only at development lakes; the test lakes were scored against the 30 m map in row 11",
+ "rules_set": "by the assistant; the lake sample, capture rule, ring and headline are those of row 11, unchanged"}

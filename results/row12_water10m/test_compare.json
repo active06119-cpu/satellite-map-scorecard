@@ -1,0 +1,47 @@
+{
+ "lakes_in_both": 3579,
+ "by_size": {
+  "0.1-0.5 ha": {
+   "n": 598,
+   "both": 14,
+   "only_30m": 2,
+   "only_10m": 131,
+   "neither": 451
+  },
+  "0.5-1 ha": {
+   "n": 598,
+   "both": 160,
+   "only_30m": 7,
+   "only_10m": 209,
+   "neither": 222
+  },
+  "1-5 ha": {
+   "n": 599,
+   "both": 380,
+   "only_30m": 1,
+   "only_10m": 120,
+   "neither": 98
+  },
+  "5-20 ha": {
+   "n": 598,
+   "both": 558,
+   "only_30m": 5,
+   "only_10m": 23,
+   "neither": 12
+  },
+  "20-100 ha": {
+   "n": 599,
+   "both": 591,
+   "only_30m": 1,
+   "only_10m": 4,
+   "neither": 3
+  },
+  "100-1000000000.0 ha": {
+   "n": 587,
+   "both": 584,
+   "only_30m": 0,
+   "only_10m": 2,
+   "neither": 1
+  }
+ }
+}

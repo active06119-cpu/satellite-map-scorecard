@@ -1,0 +1,114 @@
+{
+ "lakes": 3600,
+ "status": {
+  "ok": 3600
+ },
+ "frame": {
+  "0": 130778,
+  "1": 33354,
+  "2": 40313,
+  "3": 13133,
+  "4": 4890,
+  "5": 1308
+ },
+ "by_size": {
+  "0.1-0.5 ha": {
+   "n": 600,
+   "captured": 145,
+   "share_captured": 0.2417,
+   "at_least_half_marked": 0.0867,
+   "captured_any_water": 0.2417,
+   "mean_area_share": 0.1094,
+   "median_cells": 41.0,
+   "ring_mean_share": 0.0252,
+   "ring_captured": 0.0767
+  },
+  "0.5-1 ha": {
+   "n": 600,
+   "captured": 371,
+   "share_captured": 0.6183,
+   "at_least_half_marked": 0.3483,
+   "captured_any_water": 0.6183,
+   "mean_area_share": 0.3382,
+   "median_cells": 135.0,
+   "ring_mean_share": 0.024,
+   "ring_captured": 0.075
+  },
+  "1-5 ha": {
+   "n": 600,
+   "captured": 501,
+   "share_captured": 0.835,
+   "at_least_half_marked": 0.6367,
+   "captured_any_water": 0.835,
+   "mean_area_share": 0.5474,
+   "median_cells": 371.0,
+   "ring_mean_share": 0.0184,
+   "ring_captured": 0.0567
+  },
+  "5-20 ha": {
+   "n": 600,
+   "captured": 583,
+   "share_captured": 0.9717,
+   "at_least_half_marked": 0.9133,
+   "captured_any_water": 0.9717,
+   "mean_area_share": 0.7997,
+   "median_cells": 1707.0,
+   "ring_mean_share": 0.0134,
+   "ring_captured": 0.045
+  },
+  "20-100 ha": {
+   "n": 600,
+   "captured": 596,
+   "share_captured": 0.9933,
+   "at_least_half_marked": 0.9683,
+   "captured_any_water": 0.9933,
+   "mean_area_share": 0.8958,
+   "median_cells": 6747.0,
+   "ring_mean_share": 0.0117,
+   "ring_captured": 0.0217
+  },
+  "100-1000000000.0 ha": {
+   "n": 600,
+   "captured": 599,
+   "share_captured": 0.9983,
+   "at_least_half_marked": 0.9917,
+   "captured_any_water": 0.9983,
+   "mean_area_share": 0.9512,
+   "median_cells": 41994.0,
+   "ring_mean_share": 0.0108,
+   "ring_captured": 0.0233
+  }
+ },
+ "headline": {
+  "lakes": 2400,
+  "watershed_groups": 195,
+  "captured": {
+   "value": 0.8817,
+   "ci": [
+    0.8578,
+    0.9036
+   ]
+  },
+  "half": {
+   "value": 0.7326,
+   "ci": [
+    0.6972,
+    0.7666
+   ]
+  },
+  "share": {
+   "value": 0.6404,
+   "ci": [
+    0.6162,
+    0.6639
+   ]
+  },
+  "ring_share": {
+   "value": 0.0166,
+   "ci": [
+    0.0133,
+    0.02
+   ]
+  }
+ }
+}
