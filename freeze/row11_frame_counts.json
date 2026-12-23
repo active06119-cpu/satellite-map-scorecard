@@ -1,0 +1,80 @@
+{
+ "rows": 386025,
+ "by_type": {
+  "L": 386025
+ },
+ "groups": {
+  "all": 246,
+  "dev": [
+   "ATLL",
+   "BABR",
+   "BEAV",
+   "BULK",
+   "CAMB",
+   "CARP",
+   "CARR",
+   "CHIL",
+   "COTR",
+   "COWN",
+   "CRKD",
+   "EUCL",
+   "FINL",
+   "GOLD",
+   "GUIC",
+   "INKR",
+   "JERV",
+   "KISK",
+   "KITR",
+   "KLAR",
+   "KOTL",
+   "KSHR",
+   "KUSR",
+   "LIAR",
+   "LISR",
+   "LNIC",
+   "LOMI",
+   "LTRE",
+   "MMUS",
+   "MORK",
+   "MORR",
+   "MSTR",
+   "NARC",
+   "NASC",
+   "NAZR",
+   "NECR",
+   "PORI",
+   "QUES",
+   "REVL",
+   "SANJ",
+   "SHER",
+   "SPAT",
+   "UARL",
+   "UISR",
+   "UJER",
+   "ULRD",
+   "UPRO",
+   "USIK",
+   "UTRE"
+  ]
+ },
+ "frame": {
+  "dev": {
+   "0": 32324,
+   "1": 7797,
+   "2": 9097,
+   "3": 3185,
+   "4": 1141,
+   "5": 322
+  },
+  "test": {
+   "0": 130778,
+   "1": 33354,
+   "2": 40313,
+   "3": 13133,
+   "4": 4890,
+   "5": 1308
+  }
+ },
+ "dev_sample": 1800,
+ "test_sample": 3600
+}

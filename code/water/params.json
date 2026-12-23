@@ -1,0 +1,4 @@
+{"size_edges_ha": [0.1, 0.5, 1, 5, 20, 100, 1e9], "dev_group_share": 0.2, "split_seed": 20270104,
+ "per_class": {"dev": 300, "test": 600}, "sample_seed": 20270105,
+ "occurrence_min": 50, "capture_share": 0.10, "headline_min_ha": 1,
+ "ring_inner_m": 90, "ring_outer_m": 180, "resamples": 2000, "seed": 20270106}

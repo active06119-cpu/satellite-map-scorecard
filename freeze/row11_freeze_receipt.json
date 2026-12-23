@@ -1,0 +1,14 @@
+{"frozen": "2026-12-22", "row": "JRC Global Surface Water v1.4 occurrence vs BC Freshwater Atlas lakes",
+ "sha256": {
+  "src/frame.py": "b3fd1335846eac489a0947370a4f87b005520b00e44e112b87dfd9fcaaa343e2",
+  "src/fetch_lakes.py": "123637f13a6e48748ee5e3d1c66c0a6ffe9730d7bfeb5705e49a52aa98c75883",
+  "src/score_water.py": "ae9b708004d71fbb0abb652a8cbd064a6a26af7f61ed965d155ab6f0044bc3af",
+  "src/summarise_water.py": "8b78854b5aeb460a17a9b009d1fb3245667ff4f7457a1eaf84a86c62913f37c7",
+  "config/params.json": "6c6e557c17ef875a6d1b68e1c6452951c4140a68b0e4babd128d8a3f9a4063dd",
+  "freeze/map_files_sha256.txt": "f6c37d9bd9578525a69bd5b8e6a90a1554b2546daabb73158d5e94497075b1ad",
+  "freeze/lake_table_sha256.txt": "5bd9f382a4e270c5e3058a60da34e0eb781b8f5a386fa5588f7668c86b4b4ac4",
+  "freeze/test_sample.csv": "fdabbef4028a6fb092dc647b27120a68473f32359bda36dcba24287b2f226a5c",
+  "freeze/frame_counts.json": "2d10d17c00465a8ed3ee25d89fc2e0bba563364a2571da2618970c1bfd0de93c",
+  "_": ""},
+ "state_at_freeze": "test lakes drawn from the attribute table; their polygons not fetched; the map has been read only at development lakes",
+ "rules_set": "by the assistant, before the map was read at any test lake"}
