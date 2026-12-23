@@ -16,6 +16,7 @@
 - `row13_elevation/` – `test_summary.json` (as frozen), `test_summary_minus1.json` (without the one misread plot), `test_sampled.csv` (one row per plot: id, sheet, lidar year, position, lidar canopy height 95th percentile and mean, lidar ground elevation, share of the plot with lidar, slope, map tile, map elevation `cop`).
 - `row14_crop_grass/` – `test_summary.json`, `test_sampled.csv` (one row per parcel: the row 10 parcel columns, valid cells, the share of each WorldCover class `c10` … `c100`, and the most frequent class `top`).
 - `row15_wetland/` – `test_summary.json`, `test_scored.csv` (one row per wetland: Freshwater Atlas polygon id, watershed group, area, size class, a point inside, valid cells, the share of each WorldCover class `c10` … `c100`, and the most frequent class `top`).
+- `row16_forest_type/` – `test_summary.json`, `test_scored.csv` (one row per plot: plot id, block, position, survey year, record cover type `type_couv`, height and density class, map value, map type).
 
 Column notes
 

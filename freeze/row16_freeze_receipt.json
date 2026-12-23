@@ -1,0 +1,6 @@
+{"frozen": "2026-12-23", "row": "Copernicus LC100 2019 forest type vs Quebec inventory cover type, at the row 8 plots",
+ "sha256": {"src/clip_map.py": "b38a7b3131dce7b3299f51ee5e9a1818b8d9d62acb327e38a3901b1de8e2bffd", "src/score_type.py": "a3a55f00ab6a2cc2596837a66566f9553302f6df096bd16d3661159b510e881c", "config/params.json": "2731c3fd7a1f1d01d3b922f9c18412c02dcfb8f4b2077bc22d5c3b9386002794",
+  "map window cut from the Zenodo file (forest_type_2019_qc.tif, not in the repository)": "d727f33eb285b0677f6e55f578457f64c90b858de0fa8eeff56c9c8cadd0df0c",
+  "row 8 plot table (plots.csv, not in the repository)": "069b088a39ad00978b19c5b28ffe97cd486a0568fdfe2cf05f434b7a10b8a1bf"},
+ "state_at_freeze": "the map has been read only at development plots; the test plots were scored against a biomass map in row 8",
+ "rules_set": "by the assistant, before this map was read at any test plot"}

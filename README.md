@@ -1,7 +1,7 @@
 # Public satellite map scorecard
 
 Public satellite maps, each scored once against government records that were made without satellites.
-Fifteen rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, two crop rows, two surface water rows, one elevation row, one wetland row.
+Sixteen rows so far: two burned-area rows, one flood row, one land cover row, one tree height row, one forest loss row, one forest baseline row, two biomass rows, two crop rows, two surface water rows, one elevation row, one wetland row, one forest type row.
 The scoring rules were fixed and committed before the test data was scored.
 
 This is a research note. It is not a product claim, and the numbers describe these maps in the regions tested only.
@@ -38,6 +38,31 @@ so both numbers are shown. The low figure in row 1 reflects a gap in one distrib
 
 For reference, on the same 388 fires the Hansen Global Forest Change loss-year map marks 367 (94.6%).
 That map shows tree cover loss of any cause, including logging, so it is not a like-for-like burned-area map.
+
+## Row 16: forest type
+
+Copernicus Global Land Service LC100 2019 (100 m), forest type layer, against the cover type of the stand at each sample plot of the Quebec fifth forest inventory (conifer, broadleaved, mixed).
+Same plots and same development/test blocks as row 8. The map is read at the 100 m cell that holds the plot; needleleaf = conifer, broadleaf = broadleaved, mixed = mixed.
+Of 34,328 test plots, 33,611 were scored: at 712 the map gives no type, 2 have no data, 3 lie outside the window we cut from the map.
+
+| | Test | 95% interval | Development |
+|---|---|---|---|
+| **Agreement on three classes** | 21,397 / 33,611 (**63.7%**) | 61.9–65.7 | 64.5% |
+| Guessing the most common record type | 37.3% | | 48.0% |
+| Pure stands only (conifer against broadleaved) | 11,191 / 11,440 (97.8%) | 97.2–98.4 | 97.3% |
+| Pure stand called the opposite pure type | 249 / 21,070 (1.2%) | 0.9–1.6 | 1.6% |
+
+| Record ＼ Map | Conifer | Broadleaved | Mixed | Right |
+|---|---|---|---|---|
+| Conifer 11,137 | 7,195 | 49 | 3,893 | 64.6% |
+| Broadleaved 9,933 | 200 | 3,996 | 5,737 | 40.2% |
+| Mixed 12,541 | 1,735 | 600 | 10,206 | 81.4% |
+
+- The map almost never swaps conifer and broadleaved. The errors are in "mixed".
+- The map uses "mixed" too often: 59% of plots on the map, 37% in the record. It calls 58% of broadleaved stands and 35% of conifer stands mixed.
+- Where the map says conifer it is right 79% of the time, broadleaved 86%, mixed 51%.
+- **The two definitions of "mixed" may differ.** The record is the stand classification of the Quebec inventory; we did not confirm its thresholds from a document, nor the map's. A 100 m cell that straddles two stands also becomes mixed. We cannot say how much of the excess is definition, how much is cell size and how much is error.
+- Plots exist only in stands 7 m or taller. We did not check whether the Quebec inventory was used to make the map.
 
 ## Row 15: wetlands
 
@@ -400,6 +425,8 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 19. A class that the map does not carry is missed at every size: recorded wetlands are 2.7% captured by the wetland class of a general land cover map (row 15), while the same map finds 88% of lakes in the same region (row 12).
 
+20. Maps get the two ends right and go wrong in the middle class: conifer and broadleaved are swapped 1% of the time, but "mixed" is overused and three-class agreement is 64% (row 16). Row 14 has the same shape: crops and grassland are told apart, forage on arable land and fallow are not.
+
 ## Limits
 
 - Few regions: British Columbia for fire, English floodplains for flood, the European Union for land cover, forest and crops, southern and central Quebec for tree height, logging and biomass. Do not carry the numbers elsewhere.
@@ -409,6 +436,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 - Row 3 is small: 59 outlines from 12 events, 31 of them from January 2024. Intervals are drawn by event.
 - Rows 2a and 2b are different products, so the two years are not pooled.
 - Rows 2 and 3 reuse the row 1 rules; they were not chosen separately. The row 4 rules were set before the 2022 survey was laid on any map. The row 5 rules were set before any map was read at a test plot; the lidar at the test plots had been read first, to compare its make-up with the development sheets.
+- Row 16: southern Quebec, stands 7 m or taller; one 100 m cell against a stand class; definitions of mixed not reconciled.
 - Row 15: British Columbia only; definitions of wetland differ between record and map (see the row); one general land cover map; map read by range request, so no file hashes.
 - Row 14: parcels of 1 ha or more in seven European regions; the call is the most frequent class, which hides mixing at parcel edges; map read by range request, so no file hashes.
 - Row 13: boreal and mixed forest in southern and central Quebec; a surface model used as ground, not a map that claims to be bare earth, and no tree-removed derivative was tested; datums not reconciled; dates differ; both layers read by range request, so no file hashes; open plots include points on lakes.
@@ -427,6 +455,7 @@ were under water a year earlier. It does mean that a flood flag on this map is n
 
 - `code/fire/` – mosaic builders (`mcd64.py`, `mcd64_fill.py`, `gabam.py`), `score_fire.py`, `summarise.py`, settings.
 - `code/flood/` – `score_flood.py`, `summarise_flood.py`, settings.
+- `code/forest_type/` – `clip_map.py` (cuts the Quebec window out of the global file on Zenodo), `score_type.py`, settings. The plots come from `code/biomass/prep_plots.py`.
 - `code/wetland/` – `frame_wet.py` (sample by size class, row 11 split), `fetch_wetlands.py`, `score_wet.py` (land cover classes inside each wetland), `summarise_wet.py`, settings.
 - `code/crop_grass/` – `sample_wc.py` (land cover classes inside the row 10 parcels), `summarise_cg.py`, settings. The parcels come from `code/croptype/prep_parcels.py`.
 - `code/elevation/` – `sample_dem.py` (lidar ground and map elevation at the row 5 plots), `summarise_dem.py`, settings. The plots come from `code/height/prep_plots.py`.
@@ -461,6 +490,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 - Hansen Global Forest Change v1.12 (Hansen et al. 2013), University of Maryland.
 - Copernicus DEM GLO-30: European Space Agency / Airbus, free licence; read from the Copernicus DEM bucket on AWS. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
 - Lidar-derived terrain model (MNT): Government of Quebec, forest open data.
+- Copernicus Global Land Service Land Cover 100 m, collection 3, epoch 2019: Zenodo, doi:10.5281/zenodo.3939050 (CC BY 4.0). Buchhorn et al. 2020.
 - JRC Global Surface Water v1.4 (occurrence 1984–2021): European Commission, Joint Research Centre. Pekel et al. 2016, Nature 540:418–422.
 - Freshwater Atlas lakes and wetlands: Province of British Columbia, Open Government Licence – British Columbia.
 - ESA WorldCereal 2021 products v100: Zenodo, doi:10.5281/zenodo.7875105 (CC BY 4.0). Van Tricht et al. 2023, Earth System Science Data 15:5491–5515.
@@ -495,6 +525,7 @@ The raw inputs are not included. They can be downloaded from the sources below.
 | 13 | `26d7bed`, 2026-12-23 06:56; input table hash added in `8a2e445`, 2026-12-23 06:56 | `20a8ab9`, 2026-12-23 07:01 |
 | 14 | `e14bab4`, 2026-12-23 07:24; repeated after the reader fix in `4e3417c`, 2026-12-23 07:33 | `2e3f78a`, 2026-12-23 07:53 |
 | 15 | `36d4b15`, 2026-12-23 10:02 | `e4c0e3e`, 2026-12-23 10:08 |
+| 16 | `8a756ee`, 2026-12-23 15:20 | `0f8b614`, 2026-12-23 15:21 |
 
   These hashes cannot be checked from outside. What can be checked is that the frozen file hashes in `freeze/` match the files in `code/`.
 

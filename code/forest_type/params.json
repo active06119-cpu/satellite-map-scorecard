@@ -1,0 +1,3 @@
+{"map": "Copernicus Global Land Service LC100 v3.0.1 2019, Forest-Type layer", "window": [-80, 45, -57, 53],
+ "legend": {"1": "R", "3": "R", "2": "F", "4": "F", "5": "M"}, "unknown": 0, "nodata": 255,
+ "resamples": 2000, "seed": 20270112}
